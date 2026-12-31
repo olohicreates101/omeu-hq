@@ -7,10 +7,29 @@ import PricingSection from './components/PricingSection'
 import ManifestoSection from './components/ManifestoSection'
 import FaqSection from './components/FaqSection'
 import ServicesPage from './components/ServicesPage'
+import LegalPage from './components/LegalPage'
+import { LEGAL_POLICIES } from './data/legalPolicies'
 import FooterSection from './components/FooterSection'
 import AskOmeuWidget from './components/AskOmeuWidget'
 import BookingModal from './components/BookingModal'
 import ProgressiveEdgeBlur from './components/ProgressiveEdgeBlur'
+
+function parseLegalHash() {
+  if (typeof window === 'undefined') return null
+  const hash = window.location.hash || ''
+  const match = hash.match(/^#?\/legal\/([a-z0-9-]+)\/?$/i)
+  if (!match) return null
+  const candidate = match[1].toLowerCase()
+  const found = LEGAL_POLICIES.find((p) => p.slug === candidate)
+  return found ? found.slug : null
+}
+
+function clearHash() {
+  if (typeof window === 'undefined') return
+  if (window.location.hash) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  }
+}
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -24,12 +43,27 @@ export default function App() {
     }
   })
 
-  const [currentView, setCurrentView] = useState('home')
+  const initialLegal = parseLegalHash()
+  const [currentView, setCurrentView] = useState(initialLegal ? 'legal' : 'home')
+  const [activeLegalSlug, setActiveLegalSlug] = useState(initialLegal || 'privacy-policy')
   const [selectedServiceId, setSelectedServiceId] = useState(null)
   const [chatOpen, setChatOpen] = useState(false)
   const [activeProjectFilter, setActiveProjectFilter] = useState('all')
   const [currency, setCurrency] = useState('usd')
   const [bookingState, setBookingState] = useState({ open: false, service: 'Discovery Call', mode: 'cal' })
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const slug = parseLegalHash()
+      if (slug) {
+        setActiveLegalSlug(slug)
+        setCurrentView('legal')
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark)
@@ -52,12 +86,23 @@ export default function App() {
   }
 
   const handleNavigateHomeSection = (sectionId = 'top') => {
+    clearHash()
     setCurrentView('home')
     scrollToElement(sectionId)
   }
 
   const handleOpenServicesPage = () => {
+    clearHash()
     setCurrentView('services')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleOpenLegalPage = (slug = 'privacy-policy') => {
+    setActiveLegalSlug(slug)
+    setCurrentView('legal')
+    if (typeof window !== 'undefined') {
+      window.location.hash = `#/legal/${slug}`
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -102,6 +147,13 @@ export default function App() {
               onBackHome={() => handleNavigateHomeSection('top')}
               onBookCall={handleOpenBooking}
             />
+          ) : currentView === 'legal' ? (
+            <LegalPage
+              activeSlug={activeLegalSlug}
+              onSelectPolicy={handleOpenLegalPage}
+              onBackHome={() => handleNavigateHomeSection('top')}
+              onViewPricing={() => handleNavigateHomeSection('services')}
+            />
           ) : (
             <>
               <HeroSection
@@ -122,6 +174,7 @@ export default function App() {
                 currency={currency}
                 onChangeCurrency={setCurrency}
                 onBookCall={handleOpenBooking}
+                onOpenLegalPage={handleOpenLegalPage}
               />
 
               <ManifestoSection />
@@ -136,6 +189,7 @@ export default function App() {
           onBookCall={handleOpenBooking}
           onNavigateHomeSection={handleNavigateHomeSection}
           onOpenServicesPage={handleOpenServicesPage}
+          onOpenLegalPage={handleOpenLegalPage}
         />
 
         <AskOmeuWidget

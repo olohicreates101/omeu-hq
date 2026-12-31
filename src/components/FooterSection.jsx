@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import blackHoleFooter from '../assets/black-hole-footer.svg'
+import { LEGAL_POLICIES } from '../data/legalPolicies'
 import { OMEU_CONTACT_EMAIL } from '../lib/calBooking'
 import GoogleMeetIcon from './GoogleMeetIcon'
 import BlurReveal from './BlurReveal'
@@ -11,6 +12,7 @@ export default function FooterSection({
   onBookCall,
   onNavigateHomeSection,
   onOpenServicesPage,
+  onOpenLegalPage,
 }) {
   const prefersReducedMotion = useReducedMotion()
   const [copiedEmail, setCopiedEmail] = useState(false)
@@ -102,66 +104,87 @@ export default function FooterSection({
 
       {/* Quiet Closing Anchor Bar — safe clearance above/left of Ask Omeu HQ across all viewports */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-[60px]">
-        <div className="flex flex-col gap-4 border-t border-[var(--omeu-border)] pt-5 pb-[88px] sm:py-7 sm:pr-[220px] lg:flex-row lg:items-center lg:justify-between lg:pr-[236px]">
-          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-            <button
-              type="button"
-              onClick={() => onNavigateHomeSection?.('top')}
-              className="font-playfair-wordmark text-[18px] font-bold text-[var(--omeu-title)] transition-opacity hover:opacity-80 omeu-focus"
-            >
-              O; HQ
-            </button>
-            <span className="text-[12px] sm:text-[12.5px] font-light tracking-[-0.01em] text-[var(--omeu-sec-800)]">
-              © {new Date().getFullYear()} Omeu HQ · Product Strategy &amp; Design
-            </span>
+        <div className="flex flex-col gap-5 border-t border-[var(--omeu-border)] pt-5 pb-[88px] sm:py-7 sm:pr-[220px] lg:pr-[236px]">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+              <button
+                type="button"
+                onClick={() => onNavigateHomeSection?.('top')}
+                className="font-playfair-wordmark text-[18px] font-bold text-[var(--omeu-title)] transition-opacity hover:opacity-80 omeu-focus"
+              >
+                O; HQ
+              </button>
+              <span className="text-[12px] sm:text-[12.5px] font-light tracking-[-0.01em] text-[var(--omeu-sec-800)]">
+                © {new Date().getFullYear()} Omeu HQ · Product Strategy &amp; Design
+              </span>
+            </div>
+
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] sm:text-[13.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-900)]">
+              <button
+                type="button"
+                onClick={() => onNavigateHomeSection?.('projects')}
+                className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              >
+                Selected Projects
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenServicesPage?.()}
+                className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              >
+                Services
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateHomeSection?.('services')}
+                className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              >
+                Pricing
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateHomeSection?.('faq')}
+                className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              >
+                FAQ
+              </button>
+            </nav>
+
+            <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
+              <a
+                href={`mailto:${OMEU_CONTACT_EMAIL}`}
+                className="break-all font-normal tracking-[-0.01em] text-[var(--omeu-deep)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              >
+                {OMEU_CONTACT_EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="rounded-[2px] bg-[var(--omeu-surface)] px-2 py-1 text-[11.5px] font-normal text-[var(--omeu-sec-900)] transition-colors hover:bg-[var(--omeu-blush)] hover:text-[var(--omeu-title)] omeu-focus"
+              >
+                {copiedEmail ? 'Copied' : 'Copy'}
+              </button>
+            </div>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] sm:text-[13.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-900)]">
-            <button
-              type="button"
-              onClick={() => onNavigateHomeSection?.('projects')}
-              className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
-            >
-              Selected Projects
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenServicesPage?.()}
-              className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
-            >
-              Services
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateHomeSection?.('services')}
-              className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
-            >
-              Pricing
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateHomeSection?.('faq')}
-              className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
-            >
-              FAQ
-            </button>
+          <nav
+            aria-label="Legal policies"
+            className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[var(--omeu-border)]/60 pt-4 text-[12px] font-light tracking-[-0.01em] text-[var(--omeu-sec-800)]"
+          >
+            {LEGAL_POLICIES.map((policy) => (
+              <a
+                key={policy.slug}
+                href={policy.hash}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onOpenLegalPage?.(policy.slug)
+                }}
+                className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              >
+                {policy.navLabel}
+              </a>
+            ))}
           </nav>
-
-          <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
-            <a
-              href={`mailto:${OMEU_CONTACT_EMAIL}`}
-              className="break-all font-normal tracking-[-0.01em] text-[var(--omeu-deep)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
-            >
-              {OMEU_CONTACT_EMAIL}
-            </a>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="rounded-[2px] bg-[var(--omeu-surface)] px-2 py-1 text-[11.5px] font-normal text-[var(--omeu-sec-900)] transition-colors hover:bg-[var(--omeu-blush)] hover:text-[var(--omeu-title)] omeu-focus"
-            >
-              {copiedEmail ? 'Copied' : 'Copy'}
-            </button>
-          </div>
         </div>
       </div>
     </footer>

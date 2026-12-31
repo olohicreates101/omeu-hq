@@ -4,7 +4,12 @@ import CurrencyPullCord from './pricing/CurrencyPullCord'
 import TierCard from './pricing/TierCard'
 import WideTierCard from './pricing/WideTierCard'
 
-export default function PricingSection({ currency = 'usd', onChangeCurrency, onBookCall }) {
+export default function PricingSection({
+  currency = 'usd',
+  onChangeCurrency,
+  onBookCall,
+  onOpenLegalPage,
+}) {
   const audits = PRICING_TIERS.find((t) => t.id === 'audits')
   const discovery = PRICING_TIERS.find((t) => t.id === 'discovery')
   const design = PRICING_TIERS.find((t) => t.id === 'design')
@@ -94,7 +99,19 @@ export default function PricingSection({ currency = 'usd', onChangeCurrency, onB
 
         <p className="pt-1 text-[12.5px] sm:text-[13.5px] font-light leading-[1.5] tracking-[-0.02em] text-[var(--omeu-sec-800)]">
           <span className="font-normal text-[var(--omeu-title)]">Pricing policy:</span>{' '}
-          Rates are determined by your business market (Nigerian Market ₦ vs. International USD $), not nationality or preferred payment currency. Alternative-currency payments use the agreed prevailing exchange rate stated on your invoice.
+          Rates are determined by your business market (Nigerian Market ₦ vs. International USD $), not nationality or preferred payment currency. Alternative-currency payments use the agreed prevailing exchange rate stated on your invoice.{' '}
+          {onOpenLegalPage && (
+            <a
+              href="#/legal/pricing-policy"
+              onClick={(e) => {
+                e.preventDefault()
+                onOpenLegalPage('pricing-policy')
+              }}
+              className="inline-flex items-center gap-1 font-normal text-[var(--omeu-title)] underline decoration-[var(--omeu-pri-200)] underline-offset-4 transition-colors hover:text-[var(--omeu-primary)] omeu-focus"
+            >
+              Read full Pricing Policy →
+            </a>
+          )}
         </p>
       </div>
     </section>
