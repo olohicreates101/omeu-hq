@@ -1,14 +1,24 @@
+import { AnimatePresence, motion } from 'motion/react'
 import GoogleMeetIcon from '../GoogleMeetIcon'
 import BlurReveal from '../BlurReveal'
 import NotchBadge from './NotchBadge'
 import ChecklistItem from './ChecklistItem'
+import CurrencyPullCord from './CurrencyPullCord'
 import { PricingCursorGlowOverlay, usePricingCursorGlow } from './PricingCardGlow'
 
 /**
  * Two-column engagement card matching Figma nodes 585:2067, 585:2136, 585:2198, and 590:2262.
  */
-export default function TierCard({ tier, onBookCall, minHeightClass = 'min-h-[511px]' }) {
+export default function TierCard({
+  tier,
+  currency = 'usd',
+  onToggleCurrency,
+  onBookCall,
+  minHeightClass = 'min-h-[511px]',
+}) {
   const { cardRef, hovered, pointerHandlers } = usePricingCursorGlow()
+  const isNgn = currency === 'ngn'
+  const activePrice = isNgn ? tier.ngnPrice : tier.price
 
   return (
     <BlurReveal yOffset={22} blurAmount={14}>
@@ -19,11 +29,27 @@ export default function TierCard({ tier, onBookCall, minHeightClass = 'min-h-[51
         className={`relative flex flex-col justify-between bg-[var(--omeu-surface)] px-5 pb-8 pt-[68px] sm:px-[33px] sm:pb-[44px] sm:pt-[77px] transition-colors ${minHeightClass}`}
       >
         <PricingCursorGlowOverlay hovered={hovered} />
+        <CurrencyPullCord
+          currency={currency}
+          onToggle={onToggleCurrency}
+          className="absolute left-[20px] top-0 z-20 sm:left-[33px]"
+        />
         <NotchBadge label={tier.badge} icon={tier.icon} align="right" />
 
         <div className="relative z-10">
           <div className="max-w-[431px] space-y-[14px] sm:space-y-[16px] font-light leading-[1.268] tracking-[-0.04em]">
-            <p className="text-[22px] sm:text-[24px] text-[var(--omeu-title)]">{tier.price}</p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={currency}
+                initial={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: 6, filter: 'blur(4px)' }}
+                transition={{ duration: 0.2 }}
+                className="text-[22px] sm:text-[24px] text-[var(--omeu-title)]"
+              >
+                {activePrice}
+              </motion.p>
+            </AnimatePresence>
             <p className="text-[16px] sm:text-[20px] text-[var(--omeu-sec-800)]">
               {tier.description}
             </p>

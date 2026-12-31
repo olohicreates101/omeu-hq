@@ -14,12 +14,12 @@ import GoogleMeetIcon from './GoogleMeetIcon'
 
 const BOOKING_SERVICE_OPTIONS = [
   'Discovery Call',
-  'Product Audits ($750)',
-  'Product Discovery ($2,000)',
-  'Product Design ($6,000+)',
-  'Product Redesign ($7,000+)',
-  'Product Partnership ($3,000/mo)',
-  'Strategic Consultation ($150/session)',
+  'Product Audits ($750 / ₦200,000)',
+  'Product Discovery ($2,000 / ₦450,000)',
+  'Product Design ($6,000+ / ₦800,000+)',
+  'Product Redesign ($7,000+ / ₦800,000+)',
+  'Product Partnership (Retainer · Scope-dependent)',
+  'Strategic Consultation ($150 / ₦75,000)',
 ]
 
 /**

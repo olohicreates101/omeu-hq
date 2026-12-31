@@ -3,55 +3,55 @@ export const SERVICE_SUMMARIES = [
     id: 'audits',
     num: '01',
     title: 'Product Audits',
-    price: '$750',
+    price: '$750 / ₦200k',
     timeline: 'One Time',
     summary: 'Spot UX friction & quick wins',
-    bookingLabel: 'Product Audits ($750)',
+    bookingLabel: 'Product Audits ($750 / ₦200,000)',
   },
   {
     id: 'discovery',
     num: '02',
     title: 'Product Discovery',
-    price: '$2,000',
+    price: '$2,000 / ₦450k',
     timeline: '2–3 weeks',
     summary: 'Validate what to build first',
-    bookingLabel: 'Product Discovery ($2,000)',
+    bookingLabel: 'Product Discovery ($2,000 / ₦450,000)',
   },
   {
     id: 'design',
     num: '03',
     title: 'Product Design',
-    price: '$6,000+',
+    price: '$6,000+ / ₦800k+',
     timeline: '4–6 weeks',
     summary: 'Flows, UI & dev handoff',
-    bookingLabel: 'Product Design ($6,000+)',
+    bookingLabel: 'Product Design ($6,000+ / ₦800,000+)',
   },
   {
     id: 'redesign',
     num: '04',
     title: 'Product Redesign',
-    price: '$7,000+',
+    price: '$7,000+ / ₦800k+',
     timeline: '4–6 weeks',
     summary: 'Overhaul existing UX & UI',
-    bookingLabel: 'Product Redesign ($7,000+)',
+    bookingLabel: 'Product Redesign ($7,000+ / ₦800,000+)',
   },
   {
     id: 'consultation',
     num: '05',
     title: 'Strategic Consultation',
-    price: '$150',
+    price: '$150 / ₦75k',
     timeline: '1–2 sessions',
     summary: '60-min focused guidance',
-    bookingLabel: 'Strategic Consultation ($150/session)',
+    bookingLabel: 'Strategic Consultation ($150 / ₦75,000)',
   },
   {
     id: 'partnership',
     num: '06',
     title: 'Product Partnership',
-    price: '$3,000/mo',
+    price: '$3,000/mo · Scope',
     timeline: 'Min. 3 months',
     summary: 'Embedded ongoing design',
-    bookingLabel: 'Product Partnership ($3,000/mo)',
+    bookingLabel: 'Product Partnership (Retainer)',
   },
 ]
 
@@ -151,7 +151,7 @@ export function buildServiceReply(serviceId) {
         topicId: 'service-audits',
         stage: 'live',
         paragraphs: [
-          'Product Audits ($750 · One Time): We run a complete walkthrough and UX/UI evaluation of your product to uncover why users drop off or get stuck.',
+          'Product Audits ($750 / ₦200,000 · One Time): We run a complete walkthrough and UX/UI evaluation of your product to uncover why users drop off or get stuck.',
           'You leave with an actionable audit report prioritizing exact usability fixes and high-leverage improvements—typically wrapped up cleanly as a one-time engagement.',
         ],
         actions: [
@@ -170,7 +170,7 @@ export function buildServiceReply(serviceId) {
         topicId: 'service-discovery',
         stage: 'early',
         paragraphs: [
-          'Product Discovery ($2,000 · 2–3 weeks): Before writing production code, we run user and market research, customer interviews, and problem validation so you know exactly what is worth building.',
+          'Product Discovery ($2,000 / ₦450,000 · 2–3 weeks): Before writing production code, we run user and market research, customer interviews, and problem validation so you know exactly what is worth building—saving significant engineering cost.',
           'You finish the 2–3 week engagement with validated product requirements, opportunity assessment, and a prioritized roadmap.',
         ],
         actions: [
@@ -188,7 +188,7 @@ export function buildServiceReply(serviceId) {
         topicId: 'service-design',
         stage: 'early',
         paragraphs: [
-          'Product Design ($6,000+ · Typically 4–6 weeks): We turn validated requirements into intuitive user flows, a reusable component design system, high-fidelity UI, and interactive prototypes.',
+          'Product Design ($6,000+ / ₦800,000+ · Typically 4–6 weeks): We turn validated requirements into intuitive user flows, a reusable component design system, high-fidelity UI, and interactive prototypes.',
           'Over 4–6 weeks, we deliver clean, developer-ready Figma files so engineering can ship without guesswork.',
         ],
         actions: [
@@ -206,7 +206,7 @@ export function buildServiceReply(serviceId) {
         topicId: 'service-redesign',
         stage: 'live',
         paragraphs: [
-          'Product Redesign ($7,000+ · Typically 4–6 weeks): Ideal when an existing product has accumulated UX debt, confusing flows, or an outdated interface that holds retention back.',
+          'Product Redesign ($7,000+ / ₦800,000+ · Typically 4–6 weeks): Ideal when an existing product has accumulated UX debt, confusing flows, or an outdated interface that holds retention back.',
           'Over 4–6 weeks, we audit what is broken, rebuild the user journeys and UI system, and deliver interactive prototypes with developer-ready handoff.',
         ],
         actions: [
@@ -224,7 +224,7 @@ export function buildServiceReply(serviceId) {
         topicId: 'service-consultation',
         stage: 'early',
         paragraphs: [
-          'Strategic Consultation ($150/session · 1–2 sessions): Need fast clarity before making a tough product call? Includes a pre-session review of your challenge followed by a focused 60-minute working session.',
+          'Strategic Consultation ($150 / ₦75,000 per session · 1–2 sessions): Need fast clarity before making a tough product call? Includes a pre-session review of your challenge followed by a focused 60-minute working session.',
           'You walk away with concrete product guidance and clear next actions—no multi-week commitment required.',
         ],
         actions: [
@@ -242,7 +242,7 @@ export function buildServiceReply(serviceId) {
         topicId: 'service-partnership',
         stage: 'live',
         paragraphs: [
-          'Product Partnership ($3,000/mo · Minimum of 3 months): Embedded strategy, discovery, UX reviews, and continuous product design alongside your team without full-time hiring overhead.',
+          'Product Partnership / Retainers ($3,000/mo globally · scope-dependent in Naira · Min. 3 months): Embedded strategy, discovery, UX reviews, and continuous product design alongside your team without full-time hiring overhead.',
           'Works best when your engineering team is actively shipping and wants consistent, high-conviction product decisions every week.',
         ],
         actions: [
@@ -530,20 +530,21 @@ export function generateOmeuReply(rawInput, context = {}) {
     }
   }
 
-  // 5. Pricing & Cost overview
-  if (/(price|pricing|cost|how much|budget|fee|rate|750|2000|2,000|6000|6,000|7000|7,000|3000|3,000|150)/.test(q)) {
+  // 5. Pricing & Cost overview (supports USD + Naira / NGN queries)
+  if (/(price|pricing|cost|how much|budget|fee|rate|naira|ngn|₦|75,?000|200,?000|450,?000|800,?000|750|2,?000|6,?000|7,?000|3,?000|150)/.test(q)) {
+    const wantsNaira = /(naira|ngn|₦|75,?000|200,?000|450,?000|800,?000)/.test(q)
     const preselectedTier = q.includes('audit')
-      ? 'Product Audits ($750)'
+      ? 'Product Audits ($750 / ₦200,000)'
       : q.includes('discovery')
-        ? 'Product Discovery ($2,000)'
+        ? 'Product Discovery ($2,000 / ₦450,000)'
         : q.includes('redesign')
-          ? 'Product Redesign ($7,000+)'
+          ? 'Product Redesign ($7,000+ / ₦800,000+)'
           : q.includes('design')
-            ? 'Product Design ($6,000+)'
-            : q.includes('consult') || q.includes('150')
-              ? 'Strategic Consultation ($150/session)'
+            ? 'Product Design ($6,000+ / ₦800,000+)'
+            : q.includes('consult') || q.includes('150') || q.includes('75,000')
+              ? 'Strategic Consultation ($150 / ₦75,000)'
               : q.includes('partner') || q.includes('retainer')
-                ? 'Product Partnership ($3,000/mo)'
+                ? 'Product Partnership (Retainer)'
                 : 'Discovery Call'
 
     return {
@@ -552,10 +553,15 @@ export function generateOmeuReply(rawInput, context = {}) {
       topicId: 'pricing',
       domain: activeDomain,
       stage: activeStage,
-      paragraphs: [
-        'Starting rates & timelines: Strategic Consultation ($150 · 1–2 sessions), Product Audits ($750 · One Time), Product Discovery ($2,000 · 2–3 weeks), Product Design ($6,000+ · 4–6 weeks), Product Redesign ($7,000+ · 4–6 weeks), and Product Partnership ($3,000/mo · min. 3 months).',
-        'Final pricing reflects scope and complexity—tell us where your product is at and we will narrow it down.',
-      ],
+      paragraphs: wantsNaira
+        ? [
+            'Starting Naira rates: Strategic Consultation (₦75,000 · 1–2 sessions), Product Audit (₦200,000 · One Time), Product Discovery (₦450,000 · 2–3 weeks), Product Design (₦800,000+ · 4–6 weeks), Product Redesign (₦800,000+ · 4–6 weeks), while Retainers remain scope-dependent.',
+            'You can also pull the currency cord on any pricing card to switch directly between USD ($) and NGN (₦).',
+          ]
+        : [
+            'Starting USD / Naira rates: Strategic Consultation ($150 / ₦75,000 · 1–2 sessions), Product Audits ($750 / ₦200,000 · One Time), Product Discovery ($2,000 / ₦450,000 · 2–3 weeks), Product Design ($6,000+ / ₦800,000+ · 4–6 weeks), Product Redesign ($7,000+ / ₦800,000+ · 4–6 weeks), and Retainers ($3,000/mo globally or scope-dependent in Naira).',
+            'Tell us where your product sits right now and we will recommend the leanest starting engagement.',
+          ],
       actions: [
         { label: 'Schedule a Call', type: 'book', service: preselectedTier },
         { label: 'Send Brief', type: 'brief', service: preselectedTier },

@@ -65,8 +65,9 @@ export const SERVICES_PAGE_ITEMS = [
     description:
       'Discover why your product underperforms. We assess user experience, key journeys, and usability to identify friction and missed opportunities.',
     price: '$ 750',
+    ngnPrice: '₦ 200,000',
     timeline: 'One Time',
-    bookingLabel: 'Product Audits ($750)',
+    bookingLabel: 'Product Audits ($750 / ₦200,000)',
   },
   {
     id: 'discovery',
@@ -74,8 +75,9 @@ export const SERVICES_PAGE_ITEMS = [
     description:
       'Know what to build before development. We research target customers, uncover their problems, and validate opportunities to clarify product direction.',
     price: '$ 2000',
+    ngnPrice: '₦ 450,000',
     timeline: '2-3 weeks',
-    bookingLabel: 'Product Discovery ($2,000)',
+    bookingLabel: 'Product Discovery ($2,000 / ₦450,000)',
   },
   {
     id: 'design',
@@ -83,8 +85,9 @@ export const SERVICES_PAGE_ITEMS = [
     description:
       'Turn your product ideas into experiences people can use. We translate product requirements into intuitive user flows, wireframes, interfaces and interactive prototypes.',
     price: '$ 6,000',
+    ngnPrice: '₦ 800,000+',
     timeline: 'Typically 4-6 weeks',
-    bookingLabel: 'Product Design ($6,000+)',
+    bookingLabel: 'Product Design ($6,000+ / ₦800,000+)',
   },
   {
     id: 'redesign',
@@ -92,8 +95,9 @@ export const SERVICES_PAGE_ITEMS = [
     description:
       'Give your existing products a more effective user experience. We identify weakness in your current experience and rethink the journeys, interactions and interfaces that need improvements.',
     price: '$ 7,000',
+    ngnPrice: '₦ 800,000+',
     timeline: 'Typically 4-6 weeks',
-    bookingLabel: 'Product Redesign ($7,000+)',
+    bookingLabel: 'Product Redesign ($7,000+ / ₦800,000+)',
   },
   {
     id: 'consultation',
@@ -101,8 +105,9 @@ export const SERVICES_PAGE_ITEMS = [
     description:
       'Make better decisions about what your product needs next. We help you examine product challenges, evaluate opportunities and think through important business & product decisions',
     price: '$ 150',
+    ngnPrice: '₦ 75,000',
     timeline: '1-2 sessions',
-    bookingLabel: 'Strategic Consultation ($150/session)',
+    bookingLabel: 'Strategic Consultation ($150 / ₦75,000)',
   },
   {
     id: 'retainers',
@@ -110,8 +115,9 @@ export const SERVICES_PAGE_ITEMS = [
     description:
       'Get consistent product expertise as business grows. We work alongside your team to support product design, reviews, discovery and ongoing improvements',
     price: '$ 3,000',
+    ngnPrice: 'Scope-dependent',
     timeline: 'minimum of 3 months',
-    bookingLabel: 'Product Partnership ($3,000/mo)',
+    bookingLabel: 'Product Partnership (Retainer)',
   },
 ]
 
@@ -247,6 +253,7 @@ export const PRICING_TIERS = [
     badge: 'Product Audits',
     icon: objectScanIcon,
     price: '$ 750 one time',
+    ngnPrice: '₦ 200,000 one time',
     description:
       "Understand what's holding your product back. We evaluate your product experience, identify friction points and uncover opportunities for improvement.",
     cta: 'Book a Product Audit',
@@ -264,6 +271,7 @@ export const PRICING_TIERS = [
     badge: 'Product Discovery',
     icon: compassBigIcon,
     price: '$ 2,000 project based',
+    ngnPrice: '₦ 450,000 project based',
     description:
       'Turn an early-stage idea or an unclear product direction into a well-defined opportunity. We help you understand your users, validate problems and determine what is worth building.',
     cta: 'Book a Discovery Call',
@@ -283,6 +291,7 @@ export const PRICING_TIERS = [
     badge: 'Product Design',
     icon: paletteRoundIcon,
     price: '$ 6,000+ Project Based',
+    ngnPrice: '₦ 800,000+ Project Based',
     description:
       'Your dedicated product strategy and design partner, helping you make better product decisions and move your product forward without building an entire in-house team.',
     cta: 'Start a Product Design Project',
@@ -302,6 +311,7 @@ export const PRICING_TIERS = [
     badge: 'Product Redesign',
     icon: paletteRoundIcon,
     price: '$ 7,000+ Project Based',
+    ngnPrice: '₦ 800,000+ Project Based',
     description:
       'Turn your product vision into an intuitive, functional digital experience. We translate product requirements and user needs into thoughtful interfaces that are easy to navigate and built around real problems.',
     cta: 'Redesign Your Product',
@@ -320,6 +330,8 @@ export const PRICING_TIERS = [
     badge: 'Product Partnership',
     icon: usersGroupIcon,
     price: '$ 3,000/Per Month',
+    ngnPrice: 'Scope-dependent · Monthly',
+    ngnNote: 'Retainers remain scope-dependent.',
     description:
       'Turn your product vision into an intuitive, functional digital experience. We translate product requirements and user needs into thoughtful interfaces that are easy to navigate and built around real problems.',
     cta: 'Become a Product Partner',
@@ -338,6 +350,7 @@ export const PRICING_TIERS = [
     badge: 'Strategic Consultation',
     icon: settingsMinimalisticIcon,
     price: '$ 150 Per Session',
+    ngnPrice: '₦ 75,000 Per Session',
     description:
       'Need clarity on a product decision? Get direct, expert guidance to help you evaluate challenges, explore opportunities and determine your next steps.',
     cta: 'Book a Consultation',
@@ -356,7 +369,7 @@ export const FAQ_ITEMS = [
     id: 'cost',
     question: 'How much does our services it cost?',
     answer:
-      'Our projects have starting prices depending on the service. Product Audits start at $750, Product Discovery at $2,000, Product Design at $6,000 and Product Redesign at $7,500. Product Partnerships start at $3,000 per month, while strategic consultations are $150 per session. Final pricing depends on the scope and complexity of the engagement.',
+      'Our starting rates in USD / Naira are: Strategic Consultation at $150 (₦75,000) per session, Product Audits at $750 (₦200,000), Product Discovery at $2,000 (₦450,000), Product Design at $6,000+ (₦800,000+), and Product Redesign at $7,000+ (₦800,000+). Product Partnership retainers start at $3,000/mo globally and remain scope-dependent in Naira. Final pricing depends on complexity and scope.',
   },
   {
     id: 'timeline',

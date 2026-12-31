@@ -518,7 +518,13 @@ function ProductDiscoveryVisual() {
 /**
  * Reworked Figma Services card (512x542, nodes 646:4275 & 646:4276) with Water Caustic shader + noise + animations.
  */
-export default function ServiceShaderCard({ item, visualType, onBookCall }) {
+export default function ServiceShaderCard({
+  item,
+  visualType,
+  currency = 'usd',
+  onBookCall,
+}) {
+  const displayPrice = currency === 'ngn' && item.ngnPrice ? item.ngnPrice : item.price
   return (
     <article
       onClick={() => onBookCall(item.bookingLabel)}
@@ -558,7 +564,7 @@ export default function ServiceShaderCard({ item, visualType, onBookCall }) {
           </h2>
 
           <div className="flex items-center gap-[4px] whitespace-nowrap">
-            <span>{item.price}</span>
+            <span>{displayPrice}</span>
             <img src={dotSeparator} alt="" className="size-[5px] shrink-0 omeu-icon-tint" />
             <span>{item.timeline}</span>
           </div>

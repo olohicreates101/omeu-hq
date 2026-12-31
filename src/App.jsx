@@ -28,6 +28,7 @@ export default function App() {
   const [selectedServiceId, setSelectedServiceId] = useState(null)
   const [chatOpen, setChatOpen] = useState(false)
   const [activeProjectFilter, setActiveProjectFilter] = useState('all')
+  const [currency, setCurrency] = useState('usd')
   const [bookingState, setBookingState] = useState({ open: false, service: 'Discovery Call', mode: 'cal' })
 
   useEffect(() => {
@@ -96,6 +97,8 @@ export default function App() {
         <main>
           {currentView === 'services' ? (
             <ServicesPage
+              currency={currency}
+              onChangeCurrency={setCurrency}
               onBackHome={() => handleNavigateHomeSection('top')}
               onBookCall={handleOpenBooking}
             />
@@ -115,7 +118,11 @@ export default function App() {
                 onBookCall={handleOpenBooking}
               />
 
-              <PricingSection onBookCall={handleOpenBooking} />
+              <PricingSection
+                currency={currency}
+                onChangeCurrency={setCurrency}
+                onBookCall={handleOpenBooking}
+              />
 
               <ManifestoSection />
 

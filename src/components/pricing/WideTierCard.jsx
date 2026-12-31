@@ -1,4 +1,4 @@
-import { useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ShaderFill } from '@figma/expressive-components'
 import GoogleMeetIcon from '../GoogleMeetIcon'
 import BlurReveal from '../BlurReveal'
@@ -9,14 +9,23 @@ import {
 } from '../../lib/custom-effects/waterCausticShader'
 import NotchBadge from './NotchBadge'
 import ChecklistItem from './ChecklistItem'
+import CurrencyPullCord from './CurrencyPullCord'
 import { PricingCursorGlowOverlay, usePricingCursorGlow } from './PricingCardGlow'
 
 /**
  * Full-width engagement card matching Figma nodes 646:4145 (Product Partnership, 1136x382)
  * and 590:2385 (Strategic Consultation, 1133x320).
  */
-export default function WideTierCard({ tier, variant = 'light', onBookCall }) {
+export default function WideTierCard({
+  tier,
+  currency = 'usd',
+  onToggleCurrency,
+  variant = 'light',
+  onBookCall,
+}) {
   const isFeatured = variant === 'featured'
+  const isNgn = currency === 'ngn'
+  const activePrice = isNgn ? tier.ngnPrice : tier.price
   const prefersReducedMotion = useReducedMotion()
   const { cardRef, hovered, pointerHandlers } = usePricingCursorGlow()
   const activeShader = prefersReducedMotion
@@ -54,6 +63,13 @@ export default function WideTierCard({ tier, variant = 'light', onBookCall }) {
 
       <PricingCursorGlowOverlay hovered={hovered} featured={isFeatured} />
 
+      <CurrencyPullCord
+        currency={currency}
+        onToggle={onToggleCurrency}
+        variant={isFeatured ? 'featured' : 'light'}
+        className="absolute left-[14px] top-0 z-20 sm:left-[36px]"
+      />
+
       <NotchBadge
         label={tier.badge}
         icon={tier.icon}
@@ -67,7 +83,23 @@ export default function WideTierCard({ tier, variant = 'light', onBookCall }) {
             {/* Left copy + CTA block (starts at y=88 inside Figma 646:4145) */}
             <div className="w-full max-w-[431px] space-y-[32px] lg:pt-[88px] lg:pb-[48px]">
               <div className="space-y-[16px] font-light leading-[1.268] tracking-[-0.06em]">
-                <p className="text-[24px] text-[#fdfbf7]">{tier.price}</p>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={currency}
+                    initial={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, y: 6, filter: 'blur(4px)' }}
+                    transition={{ duration: 0.2 }}
+                    className="space-y-1"
+                  >
+                    <p className="text-[24px] text-[#fdfbf7]">{activePrice}</p>
+                    {isNgn && tier.ngnNote && (
+                      <p className="text-[13px] tracking-[-0.02em] text-[#fdfbf7]/80">
+                        {tier.ngnNote}
+                      </p>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
                 <p className="text-[18px] sm:text-[20px] text-[#fefefd]">{tier.description}</p>
               </div>
 
@@ -94,7 +126,18 @@ export default function WideTierCard({ tier, variant = 'light', onBookCall }) {
           {/* Left copy + CTA block (starts at y=88 inside Figma 590:2385) */}
           <div className="w-full max-w-[431px] space-y-[32px] lg:pt-[88px] lg:pb-[48px]">
             <div className="space-y-[16px] font-light leading-[1.268] tracking-[-0.06em] text-[var(--omeu-sec-900)]">
-              <p className="text-[24px]">{tier.price}</p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={currency}
+                  initial={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: 6, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.2 }}
+                  className="text-[24px]"
+                >
+                  {activePrice}
+                </motion.p>
+              </AnimatePresence>
               <p className="text-[18px] sm:text-[20px]">{tier.description}</p>
             </div>
 
