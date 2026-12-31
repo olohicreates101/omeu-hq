@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#5c1d24" />
+  <text
+    x="32"
+    y="44"
+    text-anchor="middle"
+    fill="#fdfbf7"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="35"
+    letter-spacing="-1.5"
+  >O;</text>
+</svg>
