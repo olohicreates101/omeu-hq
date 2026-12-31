@@ -1,5 +1,6 @@
 import { PRICING_TIERS } from '../data/omeuData'
 import BlurReveal from './BlurReveal'
+import CurrencyPullCord from './pricing/CurrencyPullCord'
 import TierCard from './pricing/TierCard'
 import WideTierCard from './pricing/WideTierCard'
 
@@ -11,6 +12,7 @@ export default function PricingSection({ currency = 'usd', onChangeCurrency, onB
   const partnership = PRICING_TIERS.find((t) => t.id === 'partnership')
   const consultation = PRICING_TIERS.find((t) => t.id === 'consultation')
 
+  const isNgn = currency === 'ngn'
   const toggleCurrency = () => onChangeCurrency?.((prev) => (prev === 'usd' ? 'ngn' : 'usd'))
 
   return (
@@ -23,56 +25,37 @@ export default function PricingSection({ currency = 'usd', onChangeCurrency, onB
         <p className="max-w-[661px] text-[16px] sm:text-[20px] font-light leading-[1.3] sm:leading-[1.268] tracking-[-0.05em] sm:tracking-[-0.06em] text-[var(--omeu-sec-900)]">
           Explore our services and find the right support for your product. From focused audits to end-to-end product design, we offer engagements shaped around your needs.
         </p>
-
-        {/* Currency Switcher + Pull-Cord Hint */}
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <div
-            role="group"
-            aria-label="Pricing currency"
-            className="inline-flex items-center rounded-[2px] border border-[var(--omeu-border)] bg-[var(--omeu-surface-elevated)] p-0.5 text-[13px]"
-          >
-            {[
-              { id: 'usd', label: '$ USD' },
-              { id: 'ngn', label: '₦ NGN' },
-            ].map((option) => {
-              const isActive = currency === option.id
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => onChangeCurrency?.(option.id)}
-                  className={`rounded-[2px] px-3 py-1 transition-colors omeu-focus ${
-                    isActive
-                      ? 'bg-[var(--omeu-primary)] font-medium text-[var(--omeu-on-primary)]'
-                      : 'font-light text-[var(--omeu-sec-900)] hover:text-[var(--omeu-title)]'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              )
-            })}
-          </div>
-          <span className="text-[12.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-800)]">
-            Pull any card cord to switch currency · Priced by business market
-          </span>
-        </div>
       </BlurReveal>
 
+      {/* Single Minimal Currency Pull-Line Rail above Pricing Grid */}
+      <div className="relative mt-10 sm:mt-[56px] lg:mt-[84px] border-t border-[var(--omeu-border)] pt-3.5 pb-6 sm:pb-8 flex items-start justify-between gap-4">
+        <p className="text-[12.5px] sm:text-[13.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-800)]">
+          Rate card:{' '}
+          <span className="font-normal text-[var(--omeu-title)]">
+            {isNgn ? 'Nigerian Market (₦ NGN)' : 'International ($ USD)'}
+          </span>
+          <span className="hidden sm:inline"> · Pull cord to switch</span>
+        </p>
+
+        <CurrencyPullCord
+          currency={currency}
+          onToggle={toggleCurrency}
+          className="absolute right-1 top-0 z-20 sm:right-4"
+        />
+      </div>
+
       {/* 2-Column Grid matching Figma 643:3376 */}
-      <div className="mt-10 sm:mt-[64px] lg:mt-[100px] grid grid-cols-1 gap-7 sm:gap-[36px] lg:grid-cols-2 lg:gap-[64px] items-start">
+      <div className="mt-4 sm:mt-6 grid grid-cols-1 gap-7 sm:gap-[36px] lg:grid-cols-2 lg:gap-[64px] items-start">
         <div className="flex flex-col gap-7 sm:gap-[46px] lg:gap-[65px]">
           <TierCard
             tier={audits}
             currency={currency}
-            onToggleCurrency={toggleCurrency}
             onBookCall={onBookCall}
             minHeightClass="lg:min-h-[511px]"
           />
           <TierCard
             tier={design}
             currency={currency}
-            onToggleCurrency={toggleCurrency}
             onBookCall={onBookCall}
             minHeightClass="lg:min-h-[635px]"
           />
@@ -82,14 +65,12 @@ export default function PricingSection({ currency = 'usd', onChangeCurrency, onB
           <TierCard
             tier={discovery}
             currency={currency}
-            onToggleCurrency={toggleCurrency}
             onBookCall={onBookCall}
             minHeightClass="lg:min-h-[629px]"
           />
           <TierCard
             tier={redesign}
             currency={currency}
-            onToggleCurrency={toggleCurrency}
             onBookCall={onBookCall}
             minHeightClass="lg:min-h-[578px]"
           />
@@ -101,14 +82,12 @@ export default function PricingSection({ currency = 'usd', onChangeCurrency, onB
         <WideTierCard
           tier={partnership}
           currency={currency}
-          onToggleCurrency={toggleCurrency}
           variant="featured"
           onBookCall={onBookCall}
         />
         <WideTierCard
           tier={consultation}
           currency={currency}
-          onToggleCurrency={toggleCurrency}
           variant="light"
           onBookCall={onBookCall}
         />

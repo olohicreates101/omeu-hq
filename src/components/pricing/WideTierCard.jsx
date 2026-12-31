@@ -9,7 +9,6 @@ import {
 } from '../../lib/custom-effects/waterCausticShader'
 import NotchBadge from './NotchBadge'
 import ChecklistItem from './ChecklistItem'
-import CurrencyPullCord from './CurrencyPullCord'
 import { PricingCursorGlowOverlay, usePricingCursorGlow } from './PricingCardGlow'
 
 /**
@@ -19,7 +18,6 @@ import { PricingCursorGlowOverlay, usePricingCursorGlow } from './PricingCardGlo
 export default function WideTierCard({
   tier,
   currency = 'usd',
-  onToggleCurrency,
   variant = 'light',
   onBookCall,
 }) {
@@ -62,13 +60,6 @@ export default function WideTierCard({
       )}
 
       <PricingCursorGlowOverlay hovered={hovered} featured={isFeatured} />
-
-      <CurrencyPullCord
-        currency={currency}
-        onToggle={onToggleCurrency}
-        variant={isFeatured ? 'featured' : 'light'}
-        className="absolute left-[14px] top-0 z-20 sm:left-[36px]"
-      />
 
       <NotchBadge
         label={tier.badge}

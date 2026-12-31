@@ -3,7 +3,6 @@ import GoogleMeetIcon from '../GoogleMeetIcon'
 import BlurReveal from '../BlurReveal'
 import NotchBadge from './NotchBadge'
 import ChecklistItem from './ChecklistItem'
-import CurrencyPullCord from './CurrencyPullCord'
 import { PricingCursorGlowOverlay, usePricingCursorGlow } from './PricingCardGlow'
 
 /**
@@ -12,7 +11,6 @@ import { PricingCursorGlowOverlay, usePricingCursorGlow } from './PricingCardGlo
 export default function TierCard({
   tier,
   currency = 'usd',
-  onToggleCurrency,
   onBookCall,
   minHeightClass = 'min-h-[511px]',
 }) {
@@ -29,11 +27,6 @@ export default function TierCard({
         className={`relative flex flex-col justify-between bg-[var(--omeu-surface)] px-5 pb-8 pt-[68px] sm:px-[33px] sm:pb-[44px] sm:pt-[77px] transition-colors ${minHeightClass}`}
       >
         <PricingCursorGlowOverlay hovered={hovered} />
-        <CurrencyPullCord
-          currency={currency}
-          onToggle={onToggleCurrency}
-          className="absolute left-[20px] top-0 z-20 sm:left-[33px]"
-        />
         <NotchBadge label={tier.badge} icon={tier.icon} align="right" />
 
         <div className="relative z-10">
