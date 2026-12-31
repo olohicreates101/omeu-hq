@@ -24,7 +24,7 @@ function AssistantBubble({ children, widthClass = 'max-w-[356px]' }) {
 function UserBubble({ text }) {
   return (
     <div className="flex w-full items-start justify-start">
-      <div className="max-w-[320px] rounded-[2px] border border-[var(--omeu-border)] bg-[var(--omeu-surface)] px-4 py-2.5 text-[15px] leading-[21px] tracking-[-0.03em] text-[var(--omeu-deep)]">
+      <div className="max-w-[88%] sm:max-w-[320px] rounded-[2px] border border-[var(--omeu-border)] bg-[var(--omeu-surface)] px-3.5 py-2 sm:px-4 sm:py-2.5 text-[14px] sm:text-[15px] leading-[20px] sm:leading-[21px] tracking-[-0.03em] text-[var(--omeu-deep)] break-words">
         {text}
       </div>
     </div>
@@ -171,7 +171,7 @@ export default function AskOmeuWidget({
       : []
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-7 sm:right-8">
+    <div className="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2.5 sm:bottom-7 sm:right-8 sm:gap-3">
       <AnimatePresence>
         {isOpen && (
           <motion.aside
@@ -180,13 +180,13 @@ export default function AskOmeuWidget({
             exit={{ opacity: 0, y: 12, scale: 0.97, filter: 'blur(6px)' }}
             transition={{ duration: 0.22 }}
             aria-label="Ask Omeu HQ Assistant"
-            className="flex w-[calc(100vw-2rem)] sm:w-[calc(100vw-2.5rem)] max-w-[596px] max-h-[76dvh] sm:max-h-[80vh] flex-col rounded-[2px] border border-[var(--omeu-border)] shadow-[0px_20px_50px_rgba(0,0,0,0.22)] backdrop-blur-md"
+            className="flex w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2.5rem)] max-w-[596px] max-h-[calc(100dvh-6.25rem)] sm:max-h-[78vh] flex-col rounded-[2px] border border-[var(--omeu-border)] shadow-[0px_20px_50px_rgba(0,0,0,0.22)] backdrop-blur-md"
             style={{ backgroundColor: 'rgba(var(--omeu-canvas-rgb), 0.97)' }}
           >
             {/* Header: Logo left, core mode buttons centered, Clear + Close right */}
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[var(--omeu-border)] px-4 py-3 sm:px-5">
+            <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2 border-b border-[var(--omeu-border)] px-3 py-2.5 sm:px-5 sm:py-3">
               <div className="flex items-center justify-start">
-                <span className="font-playfair-wordmark text-[17px] sm:text-[18px] font-bold text-[var(--omeu-title)] shrink-0">
+                <span className="font-playfair-wordmark text-[15px] sm:text-[18px] font-bold text-[var(--omeu-title)] shrink-0">
                   O; HQ
                 </span>
               </div>
@@ -194,7 +194,7 @@ export default function AskOmeuWidget({
               <div
                 role="tablist"
                 aria-label="Assistant mode"
-                className="flex items-center justify-center gap-1 rounded-[2px] bg-[var(--omeu-surface)] p-0.5 text-[12.5px] sm:text-[13px]"
+                className="justify-self-center flex items-center justify-center gap-0.5 sm:gap-1 rounded-[2px] bg-[var(--omeu-surface)] p-0.5 text-[11.5px] sm:text-[13px]"
               >
                 {[
                   { id: 'chat', label: 'Ask' },
@@ -221,12 +221,12 @@ export default function AskOmeuWidget({
                 })}
               </div>
 
-              <div className="flex items-center justify-end gap-1.5 shrink-0">
+              <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0">
                 {activeTab === 'chat' && messages.length > 0 && (
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="rounded-[2px] px-2 py-1 text-[12px] text-[var(--omeu-sec-800)] transition-colors hover:bg-[var(--omeu-blush)] hover:text-[var(--omeu-title)] omeu-focus"
+                    className="rounded-[2px] px-1.5 sm:px-2 py-1 text-[11.5px] sm:text-[12px] text-[var(--omeu-sec-800)] transition-colors hover:bg-[var(--omeu-blush)] hover:text-[var(--omeu-title)] omeu-focus"
                   >
                     Clear
                   </button>
@@ -235,15 +235,15 @@ export default function AskOmeuWidget({
                   type="button"
                   onClick={onToggle}
                   aria-label="Close Ask Omeu HQ"
-                  className="flex size-[30px] items-center justify-center rounded-[2px] text-[var(--omeu-sec-900)] transition-colors hover:bg-[var(--omeu-blush)] omeu-focus"
+                  className="flex size-[28px] sm:size-[30px] items-center justify-center rounded-[2px] text-[var(--omeu-sec-900)] transition-colors hover:bg-[var(--omeu-blush)] omeu-focus"
                 >
-                  <img src={closeIcon} alt="" className="size-[16px] omeu-icon-tint" />
+                  <img src={closeIcon} alt="" className="size-[15px] sm:size-[16px] omeu-icon-tint" />
                 </button>
               </div>
             </div>
 
             {activeTab !== 'chat' ? (
-              <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+              <div className="flex-1 overflow-y-auto p-3.5 sm:p-5">
                 <DiscoveryBookingForm
                   compact
                   hideTabs
@@ -255,15 +255,15 @@ export default function AskOmeuWidget({
             ) : (
               <>
             {/* Scrollable Chat Thread */}
-            <div className="flex flex-1 flex-col space-y-[14px] overflow-y-auto p-4 sm:p-6">
+            <div className="flex flex-1 flex-col space-y-3 sm:space-y-[14px] overflow-y-auto p-3.5 sm:p-6">
               {messages.length === 0 && (
-                <div className="flex flex-col gap-5">
-                  <div className="space-y-1.5">
-                    <h3 className="font-playfair-display text-[23px] font-normal leading-[1.18] tracking-[-0.04em] text-[var(--omeu-title)] sm:text-[26px]">
+                <div className="flex flex-col gap-3.5 sm:gap-5">
+                  <div className="space-y-1 sm:space-y-1.5">
+                    <h3 className="font-playfair-display text-[20px] font-normal leading-[1.18] tracking-[-0.04em] text-[var(--omeu-title)] sm:text-[26px]">
                       What product decision are we solving?
                     </h3>
-                    <p className="text-[13px] font-light leading-[1.45] tracking-[-0.02em] text-[var(--omeu-sec-800)]">
-                      Select an engagement for scope & timelines, or ask anything below.
+                    <p className="text-[12.5px] sm:text-[13px] font-light leading-[1.45] tracking-[-0.02em] text-[var(--omeu-sec-800)]">
+                      Select an engagement for scope &amp; timelines, or ask anything below.
                     </p>
                   </div>
 
@@ -274,25 +274,25 @@ export default function AskOmeuWidget({
                         key={svc.id}
                         type="button"
                         onClick={() => handleServiceCardClick(svc)}
-                        className="group flex w-full items-start justify-between gap-4 px-2 py-2.5 text-left transition-colors hover:bg-[var(--omeu-surface)] omeu-focus"
+                        className="group flex w-full items-start justify-between gap-2 sm:gap-4 px-1 sm:px-2 py-2 sm:py-2.5 text-left transition-colors hover:bg-[var(--omeu-surface)] omeu-focus"
                       >
                         <div className="min-w-0 space-y-0.5">
-                          <div className="flex flex-wrap items-baseline gap-2">
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                             <span className="text-[11px] font-normal tracking-[0.04em] text-[var(--omeu-sec-800)]">
                               {svc.num}
                             </span>
-                            <span className="text-[14px] font-medium tracking-[-0.02em] text-[var(--omeu-deep)] group-hover:text-[var(--omeu-title)]">
+                            <span className="text-[13px] sm:text-[14px] font-medium tracking-[-0.02em] text-[var(--omeu-deep)] group-hover:text-[var(--omeu-title)]">
                               {svc.title}
                             </span>
-                            <span className="text-[12px] font-light text-[var(--omeu-sec-800)]">
+                            <span className="text-[11.5px] sm:text-[12px] font-light text-[var(--omeu-sec-800)]">
                               {svc.price}
                             </span>
                           </div>
-                          <p className="pl-[22px] text-[12px] font-light leading-[1.35] text-[var(--omeu-sec-800)]">
+                          <p className="pl-[20px] sm:pl-[22px] text-[11.5px] sm:text-[12px] font-light leading-[1.35] text-[var(--omeu-sec-800)]">
                             {svc.summary}
                           </p>
                         </div>
-                        <span className="shrink-0 pt-0.5 text-[12px] font-normal tracking-[-0.01em] text-[var(--omeu-pri-300)] group-hover:text-[var(--omeu-title)]">
+                        <span className="shrink-0 pt-0.5 text-[11px] sm:text-[12px] font-normal tracking-[-0.01em] text-[var(--omeu-pri-300)] group-hover:text-[var(--omeu-title)]">
                           {svc.timeline}
                         </span>
                       </button>
@@ -322,8 +322,8 @@ export default function AskOmeuWidget({
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     transition={{ duration: 0.22 }}
                   >
-                    <AssistantBubble widthClass="max-w-[390px]">
-                      <div className="space-y-3 whitespace-pre-line text-[15px] leading-[22px] tracking-[-0.03em]">
+                    <AssistantBubble widthClass="max-w-[92%] sm:max-w-[390px]">
+                      <div className="space-y-2.5 sm:space-y-3 whitespace-pre-line text-[14px] sm:text-[15px] leading-[21px] sm:leading-[22px] tracking-[-0.03em] break-words">
                         {msg.paragraphs.map((p) => (
                           <p key={p}>{p}</p>
                         ))}
@@ -331,20 +331,20 @@ export default function AskOmeuWidget({
                       </div>
 
                       {msg.actions && msg.actions.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-2">
+                        <div className="mt-3.5 sm:mt-4 flex flex-wrap gap-2">
                           {msg.actions.map((action) => (
                             <button
                               key={action.label}
                               type="button"
                               onClick={() => handleAction(action)}
-                              className={`inline-flex h-[40px] items-center justify-center gap-[8px] rounded-[2px] px-[16px] text-[14px] font-normal tracking-[-0.04em] transition-colors omeu-focus ${
+                              className={`inline-flex min-h-[36px] sm:h-[40px] items-center justify-center gap-[8px] rounded-[2px] px-3 py-1.5 sm:px-[16px] text-[13px] sm:text-[14px] font-normal tracking-[-0.03em] sm:tracking-[-0.04em] transition-colors omeu-focus ${
                                 action.type === 'book'
                                   ? 'bg-[#f5f5f5] text-[#5c1d24] hover:bg-[#efe8e9]'
                                   : 'border border-[#fdfbf7]/30 bg-transparent text-[#fdfbf7] hover:bg-[#fdfbf7]/10'
                               }`}
                             >
                               <span>{action.label}</span>
-                              {action.type === 'book' && <GoogleMeetIcon dotVariant="light" className="size-5" />}
+                              {action.type === 'book' && <GoogleMeetIcon dotVariant="light" className="size-4 sm:size-5" />}
                             </button>
                           ))}
                         </div>
@@ -386,7 +386,7 @@ export default function AskOmeuWidget({
                 e.preventDefault()
                 sendUserMessage(inputValue)
               }}
-              className="flex items-center gap-2 border-t border-[var(--omeu-border)] p-3 sm:px-4"
+              className="flex items-center gap-2 border-t border-[var(--omeu-border)] p-2.5 sm:px-4 sm:py-3"
               style={{ backgroundColor: 'rgba(var(--omeu-surface-elevated-rgb), 0.92)' }}
             >
               <div className="relative min-w-0 flex-1 overflow-hidden rounded-[2px] bg-[var(--omeu-border)] p-[1.5px] shadow-[0_0_18px_rgba(155,52,64,0.14)] focus-within:shadow-[0_0_24px_rgba(180,68,82,0.32)] transition-shadow duration-300">
@@ -412,17 +412,17 @@ export default function AskOmeuWidget({
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder="Ask anything about Omeu HQ..."
                   aria-label="Ask Omeu HQ a question"
-                  className="relative z-10 h-[40px] w-full rounded-[1px] bg-[var(--omeu-canvas)] px-3.5 text-[16px] tracking-[-0.02em] text-[var(--omeu-deep)] placeholder:text-[var(--omeu-secondary)] focus:outline-none sm:text-[14px]"
+                  className="relative z-10 h-[38px] sm:h-[40px] w-full rounded-[1px] bg-[var(--omeu-canvas)] px-3 sm:px-3.5 text-[16px] tracking-[-0.02em] text-[var(--omeu-deep)] placeholder:text-[var(--omeu-secondary)] focus:outline-none sm:text-[14px]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={!inputValue.trim() || isTyping}
                 aria-label="Send message"
-                className="inline-flex h-[42px] shrink-0 items-center justify-center gap-2 rounded-[2px] bg-[var(--omeu-primary)] px-4 text-[14px] font-normal text-[var(--omeu-on-primary)] transition-colors hover:bg-[var(--omeu-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50 omeu-focus"
+                className="inline-flex h-[40px] sm:h-[42px] shrink-0 items-center justify-center gap-1.5 sm:gap-2 rounded-[2px] bg-[var(--omeu-primary)] px-3 sm:px-4 text-[13.5px] sm:text-[14px] font-normal text-[var(--omeu-on-primary)] transition-colors hover:bg-[var(--omeu-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50 omeu-focus"
               >
                 <span className="whitespace-nowrap">Send</span>
-                <img src={sendPlainIcon} alt="" className="size-[18px] shrink-0" />
+                <img src={sendPlainIcon} alt="" className="size-[16px] sm:size-[18px] shrink-0" />
               </button>
             </form>
               </>

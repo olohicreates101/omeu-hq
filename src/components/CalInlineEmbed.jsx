@@ -109,13 +109,12 @@ export default function CalInlineEmbed({
   return (
     <div
       className={`relative w-full overflow-x-hidden overflow-y-auto rounded-[4px] border border-[var(--omeu-border)] bg-[var(--omeu-canvas)] ${
-        compact ? 'min-h-[420px] max-h-[58dvh]' : 'min-h-[500px]'
+        compact ? 'min-h-[340px] sm:min-h-[420px] max-h-[54dvh]' : 'min-h-[500px]'
       }`}
     >
       <div
         ref={containerRef}
-        style={{ width: '100%', minHeight: compact ? '420px' : '500px' }}
-        className="w-full"
+        className={`w-full ${compact ? 'min-h-[340px] sm:min-h-[420px]' : 'min-h-[500px]'}`}
       />
     </div>
   )
