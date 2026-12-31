@@ -1,14 +1,15 @@
+import { motion, useReducedMotion } from 'motion/react'
 import BlurReveal from './BlurReveal'
 
 const TONE_CLASSES = {
-  sky: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-300',
+  sky: 'border-sky-500/30 bg-sky-500/10 text-sky-700 hover:shadow-[0_0_16px_rgba(14,165,233,0.35)] dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-300',
   violet:
-    'border-violet-500/30 bg-violet-500/10 text-violet-700 dark:border-violet-400/35 dark:bg-violet-400/15 dark:text-violet-300',
-  rose: 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:border-rose-400/35 dark:bg-rose-400/15 dark:text-rose-300',
+    'border-violet-500/30 bg-violet-500/10 text-violet-700 hover:shadow-[0_0_16px_rgba(139,92,246,0.35)] dark:border-violet-400/35 dark:bg-violet-400/15 dark:text-violet-300',
+  rose: 'border-rose-500/30 bg-rose-500/10 text-rose-700 hover:shadow-[0_0_16px_rgba(244,63,94,0.35)] dark:border-rose-400/35 dark:bg-rose-400/15 dark:text-rose-300',
   amber:
-    'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:border-amber-400/35 dark:bg-amber-400/15 dark:text-amber-300',
+    'border-amber-500/30 bg-amber-500/10 text-amber-800 hover:shadow-[0_0_16px_rgba(245,158,11,0.35)] dark:border-amber-400/35 dark:bg-amber-400/15 dark:text-amber-300',
   emerald:
-    'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-400/15 dark:text-emerald-300',
+    'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:shadow-[0_0_16px_rgba(16,185,129,0.35)] dark:border-emerald-400/35 dark:bg-emerald-400/15 dark:text-emerald-300',
 }
 
 function ManifestoIcon({ name }) {
@@ -63,25 +64,37 @@ function ManifestoIcon({ name }) {
 }
 
 function InlinePill({ icon, label, tone }) {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
-    <span
-      className={`mx-0.5 inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 align-middle text-[13.5px] sm:text-[15px] font-medium leading-[1.25] tracking-[-0.02em] translate-y-[-1px] transition-transform duration-200 hover:-translate-y-[2px] ${TONE_CLASSES[tone]}`}
+    <motion.span
+      whileHover={
+        prefersReducedMotion
+          ? undefined
+          : {
+              rotate: [0, -4, 4, -2, 0],
+              scale: 1.05,
+              transition: { duration: 0.4, ease: 'easeInOut' },
+            }
+      }
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+      className={`mx-1 inline-flex cursor-default items-center gap-1.5 rounded-[2px] border px-2 py-0.5 align-middle text-[13.5px] sm:text-[15px] font-medium leading-[1.25] tracking-[-0.02em] translate-y-[-1px] transition-shadow duration-200 ${TONE_CLASSES[tone]}`}
     >
       <ManifestoIcon name={icon} />
       <span>{label}</span>
-    </span>
+    </motion.span>
   )
 }
 
 export default function ManifestoSection() {
   return (
     <section id="insights" className="mx-auto max-w-[1440px] px-5 pt-20 sm:px-6 sm:pt-28 lg:pt-[180px]">
-      <div className="mx-auto max-w-[440px] space-y-6 sm:space-y-8 text-center text-[16px] sm:text-[20px] leading-[1.45] sm:leading-[1.42] tracking-[-0.04em] sm:tracking-[-0.05em] text-[var(--omeu-sec-900)]">
+      <div className="mx-auto max-w-[445px] space-y-6 sm:space-y-8 text-center text-[16px] sm:text-[20px] leading-[1.52] sm:leading-[1.48] tracking-[-0.04em] sm:tracking-[-0.05em] text-[var(--omeu-sec-900)]">
         <BlurReveal delay={0.04} yOffset={16} blurAmount={14}>
           <div>
             <p className="font-light">Building a product is easier than ever.</p>
             <p className="font-light">
-              But knowing what to build, who to build it for and what deserves your attention is a different challenge.
+              But knowing <InlinePill icon="search" label="what to build" tone="sky" />, who to build it for and what deserves your attention is a different challenge.
             </p>
           </div>
         </BlurReveal>
@@ -102,7 +115,7 @@ export default function ManifestoSection() {
           <p className="font-light">
             Because building a successful product isn&apos;t just about what it can do.{' '}
             <span className="font-medium text-[var(--omeu-deep)]">
-              It&apos;s about making the right decisions at every stage.
+              It&apos;s about making the <InlinePill icon="spark" label="right decisions" tone="amber" /> at every stage.
             </span>
           </p>
         </BlurReveal>
@@ -113,10 +126,7 @@ export default function ManifestoSection() {
               That&apos;s where <span className="font-medium text-[var(--omeu-deep)]">Omeu HQ</span> comes in.
             </p>
             <p className="mt-1 font-light leading-[1.6] sm:leading-[1.55]">
-              We&apos;re a product strategy and design consultancy helping founders make better product decisions through{' '}
-              <InlinePill icon="search" label="research" tone="sky" />,{' '}
-              <InlinePill icon="compass" label="strategy" tone="violet" />,{' '}
-              <InlinePill icon="spark" label="user experience" tone="amber" /> and{' '}
+              We&apos;re a product strategy and design consultancy helping founders make better product decisions through research, strategy, user experience and{' '}
               <InlinePill icon="pen" label="design" tone="rose" />.
             </p>
           </div>
