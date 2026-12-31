@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
 import blackHoleFooter from '../assets/black-hole-footer.svg'
-import { LEGAL_POLICIES } from '../data/legalPolicies'
 import { OMEU_CONTACT_EMAIL } from '../lib/calBooking'
 import GoogleMeetIcon from './GoogleMeetIcon'
 import BlurReveal from './BlurReveal'
@@ -92,24 +91,16 @@ export default function FooterSection({
             </a>
           </div>
 
-          <nav
-            aria-label="Legal policies"
-            className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] font-light tracking-[-0.01em] text-[var(--omeu-sec-800)]"
+          <a
+            href="#/legal/privacy-policy"
+            onClick={(e) => {
+              e.preventDefault()
+              onOpenLegalPage?.('privacy-policy')
+            }}
+            className="w-fit text-[12px] font-light tracking-[-0.01em] text-[var(--omeu-sec-800)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
           >
-            {LEGAL_POLICIES.map((policy) => (
-              <a
-                key={policy.slug}
-                href={policy.hash}
-                onClick={(e) => {
-                  e.preventDefault()
-                  onOpenLegalPage?.(policy.slug)
-                }}
-                className="transition-colors hover:text-[var(--omeu-title)] omeu-focus"
-              >
-                {policy.navLabel}
-              </a>
-            ))}
-          </nav>
+            Legal Policies
+          </a>
         </div>
       </div>
     </footer>
