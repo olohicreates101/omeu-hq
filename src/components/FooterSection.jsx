@@ -26,7 +26,7 @@ export default function FooterSection({
   }
 
   return (
-    <footer className="relative mt-14 flex min-h-[420px] flex-col justify-between overflow-hidden pt-[116px] sm:mt-24 sm:min-h-[590px] sm:pt-[220px] lg:mt-[160px]">
+    <footer className="relative mt-14 flex min-h-[420px] flex-col justify-between overflow-hidden pt-[124px] sm:mt-24 sm:min-h-[590px] sm:pt-[210px] lg:mt-[160px] lg:pt-[235px]">
       {/* Interactive dot field across footer (forms "Omeu HQ", disperses, and reforms) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <DissipatingDots isDark={isDark} variant="footer" />

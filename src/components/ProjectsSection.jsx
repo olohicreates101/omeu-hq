@@ -29,7 +29,7 @@ export default function ProjectsSection({ activeFilter, onChangeFilter, onBookCa
       {/* Header + Single-Row Filter Pill Bar matching Figma 560:516 / 560:514 */}
       <div className="flex flex-col-reverse justify-between gap-8 sm:gap-10 lg:flex-row lg:items-end">
         <BlurReveal delay={0.08} yOffset={16} blurAmount={12} className="flex w-full sm:w-auto items-start">
-          <div className="flex w-full sm:w-auto sm:inline-flex min-h-[56px] sm:h-[60px] items-center gap-2 sm:gap-[11px] bg-white dark:bg-[var(--omeu-surface-elevated)] p-[6px] sm:p-[8px]">
+          <div className="flex w-full sm:w-auto sm:inline-flex min-h-[56px] sm:h-[60px] items-center gap-2 sm:gap-[11px] bg-[var(--omeu-surface-elevated)] p-[6px] sm:p-[8px]">
             {[
               { id: 'all', label: 'All Projects', widthClass: 'flex-1 sm:flex-none sm:w-[135px]' },
               {

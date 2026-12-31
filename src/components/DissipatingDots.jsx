@@ -34,38 +34,41 @@ export default function DissipatingDots({ isDark = false, variant = 'hero' }) {
 
     const buildWordDots = (w, h) => {
       const offscreen = document.createElement('canvas')
-      const bandHeight = w < 640 ? 96 : Math.max(120, Math.min(230, Math.floor(h * 0.44)))
+      const isMobile = w < 640
+      const bandHeight = isMobile ? 76 : 138
+      const topPad = isMobile ? 20 : 34
       offscreen.width = Math.max(1, Math.floor(w))
       offscreen.height = bandHeight
       const octx = offscreen.getContext('2d')
       if (!octx) return []
 
-      const fontSize = Math.max(36, Math.min(124, w * 0.105))
+      const fontSize = isMobile
+        ? Math.max(32, Math.min(50, w * 0.115))
+        : Math.max(54, Math.min(104, w * 0.082))
       octx.clearRect(0, 0, offscreen.width, offscreen.height)
       octx.fillStyle = '#000'
       octx.textAlign = 'center'
       octx.textBaseline = 'middle'
-      octx.font = `italic 600 ${fontSize}px "Playfair Display", Georgia, serif`
+      octx.font = `600 ${fontSize}px "Playfair Display", Georgia, serif`
       octx.fillText('Omeu HQ', offscreen.width / 2, bandHeight * 0.52)
 
       const img = octx.getImageData(0, 0, offscreen.width, offscreen.height).data
-      const step = w < 640 ? 4 : 5
+      const step = isMobile ? 2 : 3
       const rawPoints = []
 
       for (let y = 0; y < offscreen.height; y += step) {
         for (let x = 0; x < offscreen.width; x += step) {
           const alpha = img[(y * offscreen.width + x) * 4 + 3]
-          if (alpha > 110) {
+          if (alpha > 120) {
             rawPoints.push({ x, y })
           }
         }
       }
 
-      // Cap total dots evenly for silky 60fps morphing on any viewport size
-      const maxPoints = w < 640 ? 420 : 850
+      // Sample evenly with a tight stride so letterforms stay crisp even on mobile
+      const maxPoints = isMobile ? 720 : 1200
       const stride = rawPoints.length > maxPoints ? rawPoints.length / maxPoints : 1
       const sampled = []
-      const topPad = w < 640 ? 10 : 28
 
       for (let idx = 0; idx < rawPoints.length; idx += stride) {
         const pt = rawPoints[Math.floor(idx)]
@@ -86,7 +89,7 @@ export default function DissipatingDots({ isDark = false, variant = 'hero' }) {
           y: pt.y + topPad,
           stagger: rand1 * 0.22,
           phase: rand2 * Math.PI * 2,
-          size: (w < 640 ? 1.2 : 1.55) + rand1 * 0.55,
+          size: (isMobile ? 0.92 : 1.1) + rand1 * 0.25,
         })
       }
 
@@ -246,8 +249,8 @@ export default function DissipatingDots({ isDark = false, variant = 'hero' }) {
             wDot.y = targetY
           }
 
-          const alpha = (0.16 + 0.5 * localGather) * pointerFade
-          const dotRadius = wDot.size * (0.72 + 0.34 * localGather)
+          const alpha = (0.14 + 0.62 * localGather) * pointerFade
+          const dotRadius = wDot.size * (0.78 + 0.28 * localGather)
           ctx.fillStyle = `rgba(${formColor}, ${alpha.toFixed(3)})`
           ctx.beginPath()
           ctx.arc(wDot.x, wDot.y, dotRadius, 0, Math.PI * 2)
