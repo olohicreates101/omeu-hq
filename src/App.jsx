@@ -187,8 +187,6 @@ export default function App() {
         <FooterSection
           isDark={isDark}
           onBookCall={handleOpenBooking}
-          onNavigateHomeSection={handleNavigateHomeSection}
-          onOpenServicesPage={handleOpenServicesPage}
           onOpenLegalPage={handleOpenLegalPage}
         />
 
