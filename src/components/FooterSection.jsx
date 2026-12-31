@@ -143,27 +143,14 @@ export default function FooterSection({
               Got a Product or Idea That Needs Direction?
             </h2>
 
-            <div className="flex flex-col items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => onBookCall('Discovery Call', 'cal')}
-                className="inline-flex h-[42px] sm:h-[44px] sm:min-w-[219px] shrink-0 items-center justify-center gap-[8px] rounded-[2px] bg-[var(--omeu-primary)] px-4 sm:px-[22px] py-[10px] sm:py-[12px] text-[14px] sm:text-[16px] font-normal tracking-[-0.04em] sm:tracking-[-0.06em] text-[var(--omeu-on-primary)] transition-colors hover:bg-[var(--omeu-primary-hover)] omeu-focus"
-              >
-                <span className="whitespace-nowrap">Book a Discovery Call</span>
-                <GoogleMeetIcon dotVariant="dark" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onBookCall('Discovery Call', 'brief')}
-                className="group inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-center text-[13px] sm:text-[14px] font-light tracking-[-0.02em] text-[var(--omeu-sec-800)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
-              >
-                <span>Prefer not to hop on a call?</span>
-                <span className="font-normal text-[var(--omeu-title)] transition-transform group-hover:translate-x-0.5">
-                  Send an async brief →
-                </span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onBookCall('Discovery Call', 'cal')}
+              className="inline-flex h-[42px] sm:h-[44px] sm:min-w-[219px] shrink-0 items-center justify-center gap-[8px] rounded-[2px] bg-[var(--omeu-primary)] px-4 sm:px-[22px] py-[10px] sm:py-[12px] text-[14px] sm:text-[16px] font-normal tracking-[-0.04em] sm:tracking-[-0.06em] text-[var(--omeu-on-primary)] transition-colors hover:bg-[var(--omeu-primary-hover)] omeu-focus"
+            >
+              <span className="whitespace-nowrap">Book a Discovery Call</span>
+              <GoogleMeetIcon dotVariant="dark" />
+            </button>
           </BlurReveal>
         </div>
       </div>
