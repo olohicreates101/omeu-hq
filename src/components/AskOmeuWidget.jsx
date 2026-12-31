@@ -31,6 +31,72 @@ function UserBubble({ text }) {
   )
 }
 
+function getSlicedParagraphs(paragraphs, visibleChars) {
+  let remaining = visibleChars
+  return paragraphs
+    .map((p) => {
+      if (remaining <= 0) return ''
+      const slice = p.slice(0, remaining)
+      remaining -= p.length
+      return slice
+    })
+    .filter((p) => p.length > 0)
+}
+
+function StreamingAssistantBubble({ msg, isStreaming, onAction }) {
+  const fullTextLength = msg.paragraphs.reduce((acc, p) => acc + p.length, 0)
+  const displayedParagraphs = isStreaming
+    ? getSlicedParagraphs(msg.paragraphs, msg.typedChars ?? fullTextLength)
+    : msg.paragraphs
+
+  return (
+    <AssistantBubble widthClass="max-w-[92%] sm:max-w-[390px]">
+      <div className="space-y-2.5 sm:space-y-3 whitespace-pre-line text-[14px] sm:text-[15px] leading-[21px] sm:leading-[22px] tracking-[-0.03em] break-words">
+        {displayedParagraphs.map((p, idx) => {
+          const isLastVisible = idx === displayedParagraphs.length - 1
+          return (
+            <p key={idx}>
+              {p}
+              {isStreaming && isLastVisible && (
+                <span
+                  aria-hidden="true"
+                  className="ml-0.5 inline-block h-[14px] w-[2px] translate-y-[2px] animate-pulse bg-[#fdfbf7]/85"
+                />
+              )}
+            </p>
+          )
+        })}
+        {!isStreaming && msg.ctaPrompt && <p className="font-semibold">{msg.ctaPrompt}</p>}
+      </div>
+
+      {!isStreaming && msg.actions && msg.actions.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18 }}
+          className="mt-3.5 sm:mt-4 flex flex-wrap gap-2"
+        >
+          {msg.actions.map((action) => (
+            <button
+              key={action.label}
+              type="button"
+              onClick={() => onAction(action)}
+              className={`inline-flex min-h-[36px] sm:h-[40px] items-center justify-center gap-[8px] rounded-[2px] px-3 py-1.5 sm:px-[16px] text-[13px] sm:text-[14px] font-normal tracking-[-0.03em] sm:tracking-[-0.04em] transition-colors omeu-focus ${
+                action.type === 'book'
+                  ? 'bg-[#f5f5f5] text-[#5c1d24] hover:bg-[#efe8e9]'
+                  : 'border border-[#fdfbf7]/30 bg-transparent text-[#fdfbf7] hover:bg-[#fdfbf7]/10'
+              }`}
+            >
+              <span>{action.label}</span>
+              {action.type === 'book' && <GoogleMeetIcon dotVariant="light" className="size-4 sm:size-5" />}
+            </button>
+          ))}
+        </motion.div>
+      )}
+    </AssistantBubble>
+  )
+}
+
 export default function AskOmeuWidget({
   isOpen,
   onToggle,
@@ -45,6 +111,7 @@ export default function AskOmeuWidget({
   const [messages, setMessages] = useState([])
   const [inputValue, setInputValue] = useState('')
   const [isTyping, setIsTyping] = useState(false)
+  const [streamingMsgId, setStreamingMsgId] = useState(null)
   const [lastTopic, setLastTopic] = useState(null)
   const [lastDomain, setLastDomain] = useState(null)
   const [lastStage, setLastStage] = useState(null)
@@ -54,12 +121,55 @@ export default function AskOmeuWidget({
   const scrollEndRef = useRef(null)
   const lastSyncedServiceRef = useRef(null)
   const replyTimerRef = useRef(null)
+  const streamIntervalRef = useRef(null)
+
+  const clearTimers = () => {
+    if (replyTimerRef.current) {
+      clearTimeout(replyTimerRef.current)
+      replyTimerRef.current = null
+    }
+    if (streamIntervalRef.current) {
+      clearInterval(streamIntervalRef.current)
+      streamIntervalRef.current = null
+    }
+  }
 
   useEffect(() => {
-    return () => {
-      if (replyTimerRef.current) clearTimeout(replyTimerRef.current)
-    }
+    return () => clearTimers()
   }, [])
+
+  const appendAndStreamReply = (reply) => {
+    if (!reply) return
+    if (reply.topicId !== undefined) setLastTopic(reply.topicId)
+    if (reply.domain) setLastDomain(reply.domain)
+    if (reply.stage) setLastStage(reply.stage)
+
+    const totalChars = reply.paragraphs.reduce((sum, p) => sum + p.length, 0)
+    if (prefersReducedMotion || totalChars === 0) {
+      setMessages((prev) => [...prev, reply])
+      setIsTyping(false)
+      setStreamingMsgId(null)
+      return
+    }
+
+    setIsTyping(false)
+    setStreamingMsgId(reply.id)
+    setMessages((prev) => [...prev, { ...reply, typedChars: 0 }])
+
+    let current = 0
+    if (streamIntervalRef.current) clearInterval(streamIntervalRef.current)
+    streamIntervalRef.current = setInterval(() => {
+      current = Math.min(totalChars, current + 4)
+      setMessages((prev) =>
+        prev.map((m) => (m.id === reply.id ? { ...m, typedChars: current } : m))
+      )
+      if (current >= totalChars) {
+        clearInterval(streamIntervalRef.current)
+        streamIntervalRef.current = null
+        setStreamingMsgId(null)
+      }
+    }, 18)
+  }
 
   // Detect cursor proximity to the Ask Omeu HQ trigger for the stars wiggle + orbiting light
   useEffect(() => {
@@ -85,50 +195,58 @@ export default function AskOmeuWidget({
     const reply = buildServiceReply(selectedServiceId)
     if (!service || !reply) return
 
-    if (reply.topicId) setLastTopic(reply.topicId)
+    clearTimers()
     setMessages((prev) => [
       ...prev,
       { id: `user-svc-${Date.now()}`, sender: 'user', text: `Tell me about ${service.label}` },
-      reply,
     ])
+    setIsTyping(true)
+    replyTimerRef.current = setTimeout(() => {
+      appendAndStreamReply(reply)
+    }, 320)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedServiceId])
 
   useEffect(() => {
     if (isOpen && scrollEndRef.current) {
-      scrollEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' })
+      scrollEndRef.current.scrollIntoView({
+        behavior: streamingMsgId ? 'auto' : 'smooth',
+        block: 'end',
+      })
     }
-  }, [messages, isOpen, isTyping])
+  }, [messages, isOpen, isTyping, streamingMsgId])
+
+  const isBusy = isTyping || Boolean(streamingMsgId)
 
   const sendUserMessage = (rawText) => {
     const trimmed = rawText.trim()
-    if (!trimmed || isTyping) return
+    if (!trimmed || isBusy) return
 
+    clearTimers()
     const userMsg = { id: `user-${Date.now()}`, sender: 'user', text: trimmed }
     setMessages((prev) => [...prev, userMsg])
     setInputValue('')
     setIsTyping(true)
 
-    if (replyTimerRef.current) clearTimeout(replyTimerRef.current)
     replyTimerRef.current = setTimeout(() => {
       const reply = generateOmeuReply(trimmed, { lastTopic, lastDomain, lastStage })
-      if (reply) {
-        if (reply.topicId !== undefined) setLastTopic(reply.topicId)
-        if (reply.domain) setLastDomain(reply.domain)
-        if (reply.stage) setLastStage(reply.stage)
-        setMessages((prev) => [...prev, reply])
-      }
-      setIsTyping(false)
-    }, 240)
+      appendAndStreamReply(reply)
+    }, 380)
   }
 
   const handleServiceCardClick = (svc) => {
+    if (isBusy) return
     const reply = buildServiceReply(svc.id)
-    if (reply?.topicId) setLastTopic(reply.topicId)
+    if (!reply) return
+    clearTimers()
     setMessages((prev) => [
       ...prev,
       { id: `user-svc-${Date.now()}`, sender: 'user', text: `Explore ${svc.title} (${svc.timeline})` },
-      ...(reply ? [reply] : []),
     ])
+    setIsTyping(true)
+    replyTimerRef.current = setTimeout(() => {
+      appendAndStreamReply(reply)
+    }, 320)
   }
 
   const handleAction = (action) => {
@@ -152,12 +270,14 @@ export default function AskOmeuWidget({
   }
 
   const handleReset = () => {
+    clearTimers()
     lastSyncedServiceRef.current = null
     setMessages([])
     setLastTopic(null)
     setLastDomain(null)
     setLastStage(null)
     setIsTyping(false)
+    setStreamingMsgId(null)
     setActiveTab('chat')
     onSelectService(null)
   }
@@ -322,39 +442,16 @@ export default function AskOmeuWidget({
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     transition={{ duration: 0.22 }}
                   >
-                    <AssistantBubble widthClass="max-w-[92%] sm:max-w-[390px]">
-                      <div className="space-y-2.5 sm:space-y-3 whitespace-pre-line text-[14px] sm:text-[15px] leading-[21px] sm:leading-[22px] tracking-[-0.03em] break-words">
-                        {msg.paragraphs.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                        {msg.ctaPrompt && <p className="font-semibold">{msg.ctaPrompt}</p>}
-                      </div>
-
-                      {msg.actions && msg.actions.length > 0 && (
-                        <div className="mt-3.5 sm:mt-4 flex flex-wrap gap-2">
-                          {msg.actions.map((action) => (
-                            <button
-                              key={action.label}
-                              type="button"
-                              onClick={() => handleAction(action)}
-                              className={`inline-flex min-h-[36px] sm:h-[40px] items-center justify-center gap-[8px] rounded-[2px] px-3 py-1.5 sm:px-[16px] text-[13px] sm:text-[14px] font-normal tracking-[-0.03em] sm:tracking-[-0.04em] transition-colors omeu-focus ${
-                                action.type === 'book'
-                                  ? 'bg-[#f5f5f5] text-[#5c1d24] hover:bg-[#efe8e9]'
-                                  : 'border border-[#fdfbf7]/30 bg-transparent text-[#fdfbf7] hover:bg-[#fdfbf7]/10'
-                              }`}
-                            >
-                              <span>{action.label}</span>
-                              {action.type === 'book' && <GoogleMeetIcon dotVariant="light" className="size-4 sm:size-5" />}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </AssistantBubble>
+                    <StreamingAssistantBubble
+                      msg={msg}
+                      isStreaming={msg.id === streamingMsgId}
+                      onAction={handleAction}
+                    />
                   </motion.div>
                 )
               })}
 
-              {activeSuggestions.length > 0 && !isTyping && (
+              {activeSuggestions.length > 0 && !isBusy && (
                 <div className="flex flex-wrap justify-end gap-1.5 pt-1">
                   {activeSuggestions.map((q) => (
                     <button
@@ -371,8 +468,10 @@ export default function AskOmeuWidget({
 
               {isTyping && (
                 <div className="flex justify-end">
-                  <div className="rounded-[2px] bg-[#5c1d24]/90 px-4 py-1.5 text-[13px] text-[#fdfbf7]">
-                    Thinking…
+                  <div className="inline-flex items-center gap-1 rounded-[2px] bg-[#5c1d24] px-3.5 py-2 text-[13px] text-[#fdfbf7]">
+                    <span className="size-1.5 rounded-full bg-[#fdfbf7]/80 animate-bounce [animation-delay:-0.25s]" />
+                    <span className="size-1.5 rounded-full bg-[#fdfbf7]/80 animate-bounce [animation-delay:-0.12s]" />
+                    <span className="size-1.5 rounded-full bg-[#fdfbf7]/80 animate-bounce" />
                   </div>
                 </div>
               )}
@@ -417,7 +516,7 @@ export default function AskOmeuWidget({
               </div>
               <button
                 type="submit"
-                disabled={!inputValue.trim() || isTyping}
+                disabled={!inputValue.trim() || isBusy}
                 aria-label="Send message"
                 className="inline-flex h-[40px] sm:h-[42px] shrink-0 items-center justify-center gap-1.5 sm:gap-2 rounded-[2px] bg-[var(--omeu-primary)] px-3 sm:px-4 text-[13.5px] sm:text-[14px] font-normal text-[var(--omeu-on-primary)] transition-colors hover:bg-[var(--omeu-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50 omeu-focus"
               >

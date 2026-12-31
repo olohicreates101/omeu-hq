@@ -254,6 +254,27 @@ export function buildServiceReply(serviceId) {
   }
 }
 
+const FRAMEWORK_MATCHERS = [
+  { name: 'Next.js', pattern: /\bnext(\.js|js)?\b/ },
+  { name: 'React Native', pattern: /\breact\s+native\b/ },
+  { name: 'React', pattern: /\breact\b/ },
+  { name: 'Vue', pattern: /\bvue(\.js|js)?\b/ },
+  { name: 'Nuxt', pattern: /\bnuxt(\.js|js)?\b/ },
+  { name: 'Svelte', pattern: /\bsvelte(kit)?\b/ },
+  { name: 'Angular', pattern: /\bangular\b/ },
+  { name: 'Flutter', pattern: /\bflutter\b/ },
+  { name: 'Tailwind CSS', pattern: /\btailwind\b/ },
+  { name: 'TypeScript', pattern: /\btypescript\b/ },
+  { name: 'Webflow', pattern: /\bwebflow\b/ },
+  { name: 'Framer', pattern: /\bframer\b/ },
+  { name: 'Shopify', pattern: /\bshopify\b/ },
+  { name: 'WordPress', pattern: /\bwordpress\b/ },
+  { name: 'Laravel', pattern: /\blaravel\b/ },
+  { name: 'Django', pattern: /\bdjango\b/ },
+  { name: 'Rails', pattern: /\brails\b/ },
+  { name: 'Node.js', pattern: /\bnode(\.js|js)?\b/ },
+]
+
 export function generateOmeuReply(rawInput, context = {}) {
   const input = rawInput.trim()
   const q = input.toLowerCase()
@@ -261,6 +282,127 @@ export function generateOmeuReply(rawInput, context = {}) {
   const activeDomain = signals.domain || context.lastDomain || null
   const activeStage = signals.stage || context.lastStage || null
   const lastTopic = context.lastTopic || null
+
+  // Playful / personality prompts
+  if (/(can you dance|\bdance\b|boogie|breakdance|ballet)/.test(q)) {
+    return {
+      id: nextId('play-dance'),
+      sender: 'assistant',
+      topicId: 'playful',
+      domain: activeDomain,
+      stage: activeStage,
+      paragraphs: [
+        'Ooh no, I can’t dance—but I can make some lovely splits in design! 😉',
+        'Got a crowded screen or tangled user flow you want us to break down cleanly?',
+      ],
+      actions: [
+        { label: 'See RYDE & FITLIF', type: 'projects' },
+        { label: 'Schedule a Call', type: 'book', service: 'Discovery Call' },
+      ],
+      suggestions: ['How do you handle Product Redesign?', 'Tell me about RYDE'],
+    }
+  }
+
+  if (/(can you sing|\bsing\b|\brap\b|backflip|\bcook\b)/.test(q)) {
+    return {
+      id: nextId('play-other'),
+      sender: 'assistant',
+      topicId: 'playful',
+      domain: activeDomain,
+      stage: activeStage,
+      paragraphs: [
+        'Definitely not on stage—my moves are all in user flows, information architecture, and clean design systems.',
+        'Tell me what you’re building and I’ll help map out the cleanest next step.',
+      ],
+      actions: [
+        { label: 'Open Services Page', type: 'services' },
+        { label: 'Schedule a Call', type: 'book', service: 'Discovery Call' },
+      ],
+    }
+  }
+
+  if (/(tell.*joke|funny|make me laugh)/.test(q)) {
+    return {
+      id: nextId('play-joke'),
+      sender: 'assistant',
+      topicId: 'playful',
+      domain: activeDomain,
+      stage: activeStage,
+      paragraphs: [
+        'A founder added five more features to fix low retention. Turns out users couldn’t find the main button on screen one.',
+        'That’s usually why a $750 Product Audit pays for itself fast.',
+      ],
+      actions: [
+        { label: 'Book a Product Audit', type: 'book', service: 'Product Audits ($750)' },
+        { label: 'See Case Studies', type: 'projects' },
+      ],
+    }
+  }
+
+  if (/^(thanks|thank you|ty|appreciate it|cool|awesome|nice|great|love it|lol|haha)\b/.test(q)) {
+    return {
+      id: nextId('warm-ack'),
+      sender: 'assistant',
+      topicId: lastTopic || 'about-omeu',
+      domain: activeDomain,
+      stage: activeStage,
+      paragraphs: [
+        'Anytime! Whenever you want to talk through your product, timeline, or next design sprint, I’m right here.',
+      ],
+      actions: [
+        { label: 'Book Discovery Call', type: 'book', service: 'Discovery Call' },
+        { label: 'Send Brief', type: 'brief', service: 'Discovery Call' },
+      ],
+    }
+  }
+
+  // Frameworks, tech stacks & design methodologies
+  const matchedFrameworks = FRAMEWORK_MATCHERS.filter((f) => f.pattern.test(q)).map((f) => f.name)
+  if (
+    matchedFrameworks.length > 0 ||
+    /(framework|tech stack|technology stack|\bstack\b|what do you build with|jtbd|jobs to be done|design thinking|double diamond)/.test(q)
+  ) {
+    const mentionsMethodology = /(design framework|ux framework|jtbd|jobs to be done|design thinking|double diamond|methodology|process framework)/.test(q)
+    if (mentionsMethodology && matchedFrameworks.length === 0) {
+      return {
+        id: nextId('fw-design'),
+        sender: 'assistant',
+        topicId: 'frameworks',
+        domain: activeDomain,
+        stage: activeStage,
+        paragraphs: [
+          'On the product and research side, we use Jobs-to-be-Done (JTBD), user-journey mapping, heuristic audits, and modular Figma design systems—adapting them to your product stage instead of forcing textbook bloat.',
+          'Every framework we pick serves one goal: clearer decisions and faster execution.',
+        ],
+        actions: [
+          { label: 'Explore Product Discovery', type: 'book', service: 'Product Discovery ($2,000)' },
+          { label: 'Open Services Page', type: 'services' },
+        ],
+        suggestions: ['What timelines look like?', 'What about engineering stacks?'],
+      }
+    }
+
+    const namedList = matchedFrameworks.join(', ')
+    return {
+      id: nextId('fw-tech'),
+      sender: 'assistant',
+      topicId: 'frameworks',
+      domain: activeDomain,
+      stage: activeStage,
+      paragraphs: [
+        matchedFrameworks.length > 0
+          ? `We work smoothly with teams building on ${namedList}—as well as any modern web or mobile stack.`
+          : 'We’re framework-agnostic on the engineering side—React, Next.js, Flutter, React Native, Vue, Laravel, Webflow, or Framer all pair cleanly with our work.',
+        'We focus on product architecture, UX/UI, interactive Figma prototypes, and tokenized developer handoff so your engineers can ship straight into production with zero friction.',
+      ],
+      actions: [
+        { label: 'Schedule a Call', type: 'book', service: 'Product Design ($6,000+)' },
+        { label: 'See RYDE & FITLIF', type: 'projects' },
+        { label: 'Send Brief', type: 'brief', service: 'Product Design ($6,000+)' },
+      ],
+      suggestions: ['What do deliverables look like?', 'Compare timelines & pricing'],
+    }
+  }
 
   // Direct match if a service card label is clicked or typed directly
   if (/^explore product audits/.test(q) || /^product audits\b/.test(q)) return buildServiceReply('audits')
