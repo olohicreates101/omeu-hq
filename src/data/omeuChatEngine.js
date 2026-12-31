@@ -530,9 +530,28 @@ export function generateOmeuReply(rawInput, context = {}) {
     }
   }
 
-  // 5. Pricing & Cost overview (supports USD + Naira / NGN queries)
+  // 5. Pricing Policy & Cost overview (supports USD + Naira / NGN / market policy queries)
+  if (/(pricing policy|exchange rate|invoice|payment currency|which currency|nigerian market|international market)/.test(q)) {
+    return {
+      id: nextId('pricing-policy'),
+      sender: 'assistant',
+      topicId: 'pricing',
+      domain: activeDomain,
+      stage: activeStage,
+      paragraphs: [
+        'We price by your client business market, not nationality or preferred payment currency: Nigerian-market clients follow the Naira rate card, and international-market clients follow the USD rate card.',
+        'If you pay in an alternative currency, we apply the agreed prevailing exchange rate stated directly on your invoice.',
+      ],
+      actions: [
+        { label: 'Schedule a Call', type: 'book', service: 'Discovery Call' },
+        { label: 'Send Brief', type: 'brief', service: 'Discovery Call' },
+      ],
+      suggestions: ['Show Naira starting rates', 'Show USD starting rates'],
+    }
+  }
+
   if (/(price|pricing|cost|how much|budget|fee|rate|naira|ngn|₦|75,?000|200,?000|450,?000|800,?000|750|2,?000|6,?000|7,?000|3,?000|150)/.test(q)) {
-    const wantsNaira = /(naira|ngn|₦|75,?000|200,?000|450,?000|800,?000)/.test(q)
+    const wantsNaira = /(naira|ngn|₦|75,?000|200,?000|450,?000|800,?000|nigeria)/.test(q)
     const preselectedTier = q.includes('audit')
       ? 'Product Audits ($750 / ₦200,000)'
       : q.includes('discovery')
@@ -555,19 +574,19 @@ export function generateOmeuReply(rawInput, context = {}) {
       stage: activeStage,
       paragraphs: wantsNaira
         ? [
-            'Starting Naira rates: Strategic Consultation (₦75,000 · 1–2 sessions), Product Audit (₦200,000 · One Time), Product Discovery (₦450,000 · 2–3 weeks), Product Design (₦800,000+ · 4–6 weeks), Product Redesign (₦800,000+ · 4–6 weeks), while Retainers remain scope-dependent.',
-            'You can also pull the currency cord on any pricing card to switch directly between USD ($) and NGN (₦).',
+            'For Nigerian-market businesses (₦ rate card): Strategic Consultation (₦75,000), Product Audit (₦200,000), Product Discovery (₦450,000), Product Design (₦800,000+), Product Redesign (₦800,000+), while Retainers remain scope-dependent.',
+            'Alternative currency payments use the agreed prevailing exchange rate stated on your invoice.',
           ]
         : [
-            'Starting USD / Naira rates: Strategic Consultation ($150 / ₦75,000 · 1–2 sessions), Product Audits ($750 / ₦200,000 · One Time), Product Discovery ($2,000 / ₦450,000 · 2–3 weeks), Product Design ($6,000+ / ₦800,000+ · 4–6 weeks), Product Redesign ($7,000+ / ₦800,000+ · 4–6 weeks), and Retainers ($3,000/mo globally or scope-dependent in Naira).',
-            'Tell us where your product sits right now and we will recommend the leanest starting engagement.',
+            'We price by your business market (not payment currency): International USD starts at $150 Consultation, $750 Audits, $2,000 Discovery, $6,000+ Design, $7,000+ Redesign, and $3,000/mo Partnership. Nigerian-market rates start at ₦75k Consultation, ₦200k Audits, ₦450k Discovery, ₦800k+ Design/Redesign (Retainers scope-dependent).',
+            'Tell us your business market and product stage and we will recommend the cleanest starting engagement.',
           ],
       actions: [
         { label: 'Schedule a Call', type: 'book', service: preselectedTier },
         { label: 'Send Brief', type: 'brief', service: preselectedTier },
         { label: 'Open Services Page', type: 'services' },
       ],
-      suggestions: ['Which service fits an early idea?', 'Which fits a live app?'],
+      suggestions: ['How do USD & Naira rates work?', 'Which service fits an early idea?'],
     }
   }
 

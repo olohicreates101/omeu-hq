@@ -372,6 +372,12 @@ export const FAQ_ITEMS = [
       'Our starting rates in USD / Naira are: Strategic Consultation at $150 (₦75,000) per session, Product Audits at $750 (₦200,000), Product Discovery at $2,000 (₦450,000), Product Design at $6,000+ (₦800,000+), and Product Redesign at $7,000+ (₦800,000+). Product Partnership retainers start at $3,000/mo globally and remain scope-dependent in Naira. Final pricing depends on complexity and scope.',
   },
   {
+    id: 'pricing-policy',
+    question: 'How do Naira and USD rates work across clients?',
+    answer:
+      "We price according to the client's business market—not nationality or preferred payment currency. Nigerian-market businesses use the Nigerian Naira rate card, while international-market businesses use the USD rate card. Paying in an alternative currency uses the agreed prevailing exchange rate stated clearly on your invoice.",
+  },
+  {
     id: 'timeline',
     question: 'How long does a project take?',
     answer:

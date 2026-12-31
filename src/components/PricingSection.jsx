@@ -54,7 +54,7 @@ export default function PricingSection({ currency = 'usd', onChangeCurrency, onB
             })}
           </div>
           <span className="text-[12.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-800)]">
-            Or pull the hanging cord on any card to flip between USD &amp; Naira
+            Pull any card cord to switch currency · Priced by business market
           </span>
         </div>
       </BlurReveal>
@@ -112,6 +112,11 @@ export default function PricingSection({ currency = 'usd', onChangeCurrency, onB
           variant="light"
           onBookCall={onBookCall}
         />
+
+        <p className="pt-1 text-[12.5px] sm:text-[13.5px] font-light leading-[1.5] tracking-[-0.02em] text-[var(--omeu-sec-800)]">
+          <span className="font-normal text-[var(--omeu-title)]">Pricing policy:</span>{' '}
+          Rates are determined by your business market (Nigerian Market ₦ vs. International USD $), not nationality or preferred payment currency. Alternative-currency payments use the agreed prevailing exchange rate stated on your invoice.
+        </p>
       </div>
     </section>
   )
