@@ -32,14 +32,6 @@ export default function FooterSection({
       {/* Top Footer Utility Bar (full width above spiral & dot stage for maximum breathing room) */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-[60px]">
         <div className="flex flex-col gap-4 border-t border-[var(--omeu-border)] py-5 sm:py-6 lg:flex-row lg:items-center lg:justify-between">
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection?.('top')}
-            className="w-fit font-playfair-wordmark text-[18px] font-bold text-[var(--omeu-title)] transition-opacity hover:opacity-80 omeu-focus"
-          >
-            O; HQ
-          </button>
-
           <nav
             aria-label="Footer navigation"
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] sm:text-[13.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-900)]"
