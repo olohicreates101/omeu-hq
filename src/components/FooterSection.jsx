@@ -26,7 +26,7 @@ export default function FooterSection({
   }
 
   return (
-    <footer className="relative mt-16 flex min-h-[440px] flex-col justify-between overflow-hidden pt-[148px] sm:mt-24 sm:min-h-[590px] sm:pt-[225px] lg:mt-[160px]">
+    <footer className="relative mt-14 flex min-h-[420px] flex-col justify-between overflow-hidden pt-[116px] sm:mt-24 sm:min-h-[590px] sm:pt-[220px] lg:mt-[160px]">
       {/* Interactive dot field across footer (forms "Omeu HQ", disperses, and reforms) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <DissipatingDots isDark={isDark} variant="footer" />
@@ -35,7 +35,7 @@ export default function FooterSection({
       {/* Soft ambient radial halo behind spiral & headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[220px] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:top-[320px] sm:h-[620px] sm:w-[620px]"
+        className="pointer-events-none absolute left-1/2 top-[175px] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:top-[320px] sm:h-[620px] sm:w-[620px]"
         style={{
           background: isDark
             ? 'radial-gradient(circle, rgba(132, 41, 52, 0.14) 0%, rgba(132, 41, 52, 0.03) 45%, transparent 72%)'
@@ -44,7 +44,7 @@ export default function FooterSection({
       />
 
       {/* Reduced-opacity Black Hole spiral artwork behind footer CTA (600:2804) */}
-      <div className="pointer-events-none absolute left-1/2 top-[32px] size-[560px] -translate-x-1/2 select-none opacity-35 sm:left-[calc(50%-0.5px)] sm:top-[3px] sm:h-[1043px] sm:w-[1043px]">
+      <div className="pointer-events-none absolute left-1/2 top-[28px] size-[390px] -translate-x-1/2 select-none opacity-35 sm:left-[calc(50%-0.5px)] sm:top-[3px] sm:h-[1043px] sm:w-[1043px]">
         <motion.img
           src={blackHoleFooter}
           alt=""
@@ -70,9 +70,9 @@ export default function FooterSection({
       />
 
       {/* Centered Editorial CTA */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-14 sm:px-6 sm:pb-24">
-        <BlurReveal yOffset={22} blurAmount={14} className="flex max-w-[752px] flex-col items-center gap-[24px] sm:gap-[32px]">
-          <h2 className="font-playfair-display text-center text-[36px] sm:text-[64px] lg:text-[80px] font-normal leading-[0.98] sm:leading-[0.954] tracking-[-0.06em] text-[var(--omeu-deep)]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-10 sm:px-6 sm:pb-24">
+        <BlurReveal yOffset={22} blurAmount={14} className="flex w-full max-w-[752px] flex-col items-center gap-6 sm:gap-[32px]">
+          <h2 className="font-playfair-display text-center text-[34px] leading-[1.05] tracking-[-0.04em] sm:text-[64px] sm:leading-[0.954] sm:tracking-[-0.06em] lg:text-[80px] font-normal text-[var(--omeu-deep)]">
             Got a Product or Idea That Needs Direction?
           </h2>
 
@@ -80,7 +80,7 @@ export default function FooterSection({
             <button
               type="button"
               onClick={() => onBookCall('Discovery Call', 'cal')}
-              className="inline-flex h-[42px] sm:h-[44px] sm:min-w-[219px] shrink-0 items-center justify-center gap-[8px] rounded-[2px] bg-[var(--omeu-primary)] px-4 sm:px-[22px] py-[10px] sm:py-[12px] text-[14px] sm:text-[16px] font-normal tracking-[-0.06em] text-[var(--omeu-on-primary)] transition-colors hover:bg-[var(--omeu-primary-hover)] omeu-focus"
+              className="inline-flex h-[42px] sm:h-[44px] sm:min-w-[219px] shrink-0 items-center justify-center gap-[8px] rounded-[2px] bg-[var(--omeu-primary)] px-4 sm:px-[22px] py-[10px] sm:py-[12px] text-[14px] sm:text-[16px] font-normal tracking-[-0.04em] sm:tracking-[-0.06em] text-[var(--omeu-on-primary)] transition-colors hover:bg-[var(--omeu-primary-hover)] omeu-focus"
             >
               <span className="whitespace-nowrap">Book a Discovery Call</span>
               <GoogleMeetIcon dotVariant="dark" />
@@ -89,7 +89,7 @@ export default function FooterSection({
             <button
               type="button"
               onClick={() => onBookCall('Discovery Call', 'brief')}
-              className="group inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-light tracking-[-0.02em] text-[var(--omeu-sec-800)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              className="group inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-center text-[13px] sm:text-[14px] font-light tracking-[-0.02em] text-[var(--omeu-sec-800)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
             >
               <span>Prefer not to hop on a call?</span>
               <span className="font-normal text-[var(--omeu-title)] transition-transform group-hover:translate-x-0.5">
@@ -100,10 +100,10 @@ export default function FooterSection({
         </BlurReveal>
       </div>
 
-      {/* Quiet Closing Anchor Bar — shifted left cleanly of Ask Omeu HQ trigger without adding page height */}
+      {/* Quiet Closing Anchor Bar — safe clearance above/left of Ask Omeu HQ across all viewports */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-[60px]">
-        <div className="flex flex-col gap-5 border-t border-[var(--omeu-border)] py-6 sm:py-7 lg:flex-row lg:items-center lg:justify-between lg:pr-[236px]">
-          <div className="flex items-center gap-3.5">
+        <div className="flex flex-col gap-4 border-t border-[var(--omeu-border)] pt-5 pb-[88px] sm:py-7 sm:pr-[220px] lg:flex-row lg:items-center lg:justify-between lg:pr-[236px]">
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
             <button
               type="button"
               onClick={() => onNavigateHomeSection?.('top')}
@@ -111,12 +111,12 @@ export default function FooterSection({
             >
               O; HQ
             </button>
-            <span className="text-[12.5px] font-light tracking-[-0.01em] text-[var(--omeu-sec-800)]">
+            <span className="text-[12px] sm:text-[12.5px] font-light tracking-[-0.01em] text-[var(--omeu-sec-800)]">
               © {new Date().getFullYear()} Omeu HQ · Product Strategy &amp; Design
             </span>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-900)]">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] sm:text-[13.5px] font-light tracking-[-0.02em] text-[var(--omeu-sec-900)]">
             <button
               type="button"
               onClick={() => onNavigateHomeSection?.('projects')}
@@ -147,10 +147,10 @@ export default function FooterSection({
             </button>
           </nav>
 
-          <div className="flex items-center gap-3 text-[13px]">
+          <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
             <a
               href={`mailto:${OMEU_CONTACT_EMAIL}`}
-              className="font-normal tracking-[-0.01em] text-[var(--omeu-deep)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
+              className="break-all font-normal tracking-[-0.01em] text-[var(--omeu-deep)] transition-colors hover:text-[var(--omeu-title)] omeu-focus"
             >
               {OMEU_CONTACT_EMAIL}
             </a>

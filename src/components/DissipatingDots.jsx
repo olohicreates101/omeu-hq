@@ -34,13 +34,13 @@ export default function DissipatingDots({ isDark = false, variant = 'hero' }) {
 
     const buildWordDots = (w, h) => {
       const offscreen = document.createElement('canvas')
-      const bandHeight = Math.max(120, Math.min(230, Math.floor(h * 0.44)))
+      const bandHeight = w < 640 ? 96 : Math.max(120, Math.min(230, Math.floor(h * 0.44)))
       offscreen.width = Math.max(1, Math.floor(w))
       offscreen.height = bandHeight
       const octx = offscreen.getContext('2d')
       if (!octx) return []
 
-      const fontSize = Math.max(40, Math.min(124, w * 0.105))
+      const fontSize = Math.max(36, Math.min(124, w * 0.105))
       octx.clearRect(0, 0, offscreen.width, offscreen.height)
       octx.fillStyle = '#000'
       octx.textAlign = 'center'
@@ -65,6 +65,7 @@ export default function DissipatingDots({ isDark = false, variant = 'hero' }) {
       const maxPoints = w < 640 ? 420 : 850
       const stride = rawPoints.length > maxPoints ? rawPoints.length / maxPoints : 1
       const sampled = []
+      const topPad = w < 640 ? 10 : 28
 
       for (let idx = 0; idx < rawPoints.length; idx += stride) {
         const pt = rawPoints[Math.floor(idx)]
@@ -73,19 +74,19 @@ export default function DissipatingDots({ isDark = false, variant = 'hero' }) {
         const hashB = Math.sin(pt.x * 39.346 + pt.y * 11.135) * 24634.6345
         const rand2 = hashB - Math.floor(hashB)
 
-        const driftRadius = 110 + rand1 * Math.max(140, w * 0.28)
+        const driftRadius = 90 + rand1 * Math.max(120, w * 0.28)
         const driftAngle = rand2 * Math.PI * 2
 
         sampled.push({
           tx: pt.x,
-          ty: pt.y + (h < 500 ? 18 : 28),
-          dx: Math.max(24, Math.min(w - 24, pt.x + Math.cos(driftAngle) * driftRadius)),
-          dy: Math.max(24, Math.min(h - 36, pt.y + Math.abs(Math.sin(driftAngle)) * (h * 0.65))),
+          ty: pt.y + topPad,
+          dx: Math.max(20, Math.min(w - 20, pt.x + Math.cos(driftAngle) * driftRadius)),
+          dy: Math.max(20, Math.min(h - 36, pt.y + Math.abs(Math.sin(driftAngle)) * (h * 0.65))),
           x: pt.x,
-          y: pt.y + (h < 500 ? 18 : 28),
+          y: pt.y + topPad,
           stagger: rand1 * 0.22,
           phase: rand2 * Math.PI * 2,
-          size: (w < 640 ? 1.25 : 1.55) + rand1 * 0.55,
+          size: (w < 640 ? 1.2 : 1.55) + rand1 * 0.55,
         })
       }
 
