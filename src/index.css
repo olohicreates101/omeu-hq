@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --omeu-canvas: #fdfbf7;
+  --omeu-canvas-rgb: 253, 251, 247;
+  --omeu-surface: #f5f5f5;
+  --omeu-surface-rgb: 245, 245, 245;
+  --omeu-surface-elevated: #ffffff;
+  --omeu-surface-elevated-rgb: 255, 255, 255;
+  --omeu-blush: #efe8e9;
+  --omeu-blush-hover: #e5d9db;
+  --omeu-primary: #5c1d24;
+  --omeu-primary-hover: #41151a;
+  --omeu-deep: #41151a;
+  --omeu-title: #5c1d24;
+  --omeu-pri-300: #92686c;
+  --omeu-pri-200: #b4979a;
+  --omeu-secondary: #a39294;
+  --omeu-sec-900: #6a6968;
+  --omeu-sec-800: #8b8a88;
+  --omeu-border: #efe8e9;
+  --omeu-on-primary: #fffffe;
+  --omeu-featured-bg: #5c1d24;
+  --omeu-featured-fg: #fdfbf7;
+}
+
+html.dark {
+  color-scheme: dark;
+  --omeu-canvas: #0e0e10;
+  --omeu-canvas-rgb: 14, 14, 16;
+  --omeu-surface: #18181b;
+  --omeu-surface-rgb: 24, 24, 27;
+  --omeu-surface-elevated: #202024;
+  --omeu-surface-elevated-rgb: 32, 32, 36;
+  --omeu-blush: #232328;
+  --omeu-blush-hover: #2e2e35;
+  --omeu-primary: #842934;
+  --omeu-primary-hover: #9e3340;
+  --omeu-deep: #f5f5f5;
+  --omeu-title: #f0d7da;
+  --omeu-pri-300: #c9adb0;
+  --omeu-pri-200: #b89498;
+  --omeu-secondary: #a1a1aa;
+  --omeu-sec-900: #d4d4d8;
+  --omeu-sec-800: #a1a1aa;
+  --omeu-border: #27272a;
+  --omeu-on-primary: #fdfbf7;
+  --omeu-featured-bg: #5c1d24;
+  --omeu-featured-fg: #fdfbf7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--omeu-canvas);
+  color: var(--omeu-sec-900);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-playfair-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-playfair-wordmark {
+  font-family: 'Playfair', 'Playfair Display', Georgia, serif;
+  font-variation-settings: 'opsz' 12, 'wdth' 100;
+}
+
+/* Smooth focus ring matching brand accent */
+.omeu-focus:focus-visible {
+  outline: 2px solid var(--omeu-primary);
+  outline-offset: 2px;
+}
+
+/* Tint dark-maroon line-art SVGs cleanly in dark mode */
+html.dark .omeu-icon-tint {
+  filter: brightness(0) invert(0.9) sepia(0.14) saturate(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
