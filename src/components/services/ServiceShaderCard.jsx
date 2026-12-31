@@ -145,12 +145,14 @@ function AuditRowStatus({ status, fallbackIcon }) {
 /**
  * Choreographed Product Audits animation (Figma 646:4275):
  * 0: Phone ready ->
- * 1: Line 1 shoots out partway from phone ->
+ * 1: Ray 1 emerges partway from phone ->
  * 2: Audit Check List card reveals ->
- * 3: Line 1 extends & attaches directly to card Row 1 ->
- * 4: Line 2 shoots out and attaches to card Row 2 ->
- * 5: Line 3 shoots out and attaches to card Row 3 ->
- * 6: Row 1 loads -> 7: Row 1 ticks, Row 2 loads -> 8: Row 2 ticks, Row 3 loads.
+ * 3: Ray 1 attaches directly to Row 1 (Usability review) ->
+ * 4: Row 1 spins (loading) ->
+ * 5: Row 1 ticks & Ray 2 shoots out to Row 2 (Navigation assessment) ->
+ * 6: Row 2 spins (loading) ->
+ * 7: Row 2 ticks & Ray 3 shoots out to Row 3 (Accessibility check) ->
+ * 8: Row 3 spins (loading).
  */
 function ProductAuditsVisual() {
   const prefersReducedMotion = useReducedMotion()
@@ -164,19 +166,19 @@ function ProductAuditsVisual() {
     const runSequence = () => {
       setStage(0)
       timers = [
-        window.setTimeout(() => setStage(1), 350),
-        window.setTimeout(() => setStage(2), 820),
-        window.setTimeout(() => setStage(3), 1200),
-        window.setTimeout(() => setStage(4), 1650),
-        window.setTimeout(() => setStage(5), 2100),
-        window.setTimeout(() => setStage(6), 2600),
-        window.setTimeout(() => setStage(7), 3250),
-        window.setTimeout(() => setStage(8), 3900),
+        window.setTimeout(() => setStage(1), 260),
+        window.setTimeout(() => setStage(2), 640),
+        window.setTimeout(() => setStage(3), 980),
+        window.setTimeout(() => setStage(4), 1240),
+        window.setTimeout(() => setStage(5), 1960),
+        window.setTimeout(() => setStage(6), 2260),
+        window.setTimeout(() => setStage(7), 2980),
+        window.setTimeout(() => setStage(8), 3280),
       ]
     }
 
     runSequence()
-    const loop = window.setInterval(runSequence, 7200)
+    const loop = window.setInterval(runSequence, 6400)
 
     return () => {
       timers.forEach((t) => window.clearTimeout(t))
@@ -184,9 +186,9 @@ function ProductAuditsVisual() {
     }
   }, [prefersReducedMotion])
 
-  const line1Progress = stage >= 3 ? 1 : stage >= 1 ? 0.62 : 0
-  const row1Status = stage >= 7 ? 'checked' : stage === 6 ? 'loading' : 'idle'
-  const row2Status = stage >= 8 ? 'checked' : stage === 7 ? 'loading' : 'idle'
+  const line1Progress = stage >= 3 ? 1 : stage >= 1 ? 0.58 : 0
+  const row1Status = stage >= 5 ? 'checked' : stage === 4 ? 'loading' : 'idle'
+  const row2Status = stage >= 7 ? 'checked' : stage === 6 ? 'loading' : 'idle'
   const row3Status = stage >= 8 ? 'loading' : 'idle'
 
   return (
@@ -197,7 +199,7 @@ function ProductAuditsVisual() {
         animate={
           prefersReducedMotion
             ? undefined
-            : { scale: stage >= 1 && stage <= 5 ? 1.02 : 1 }
+            : { scale: stage >= 1 && stage <= 7 ? 1.02 : 1 }
         }
         transition={{ duration: 0.35 }}
         className="absolute left-[36px] top-[122px] z-10 h-[171px] w-[151px]"
@@ -230,7 +232,7 @@ function ProductAuditsVisual() {
           x2={232}
           y2={136}
           progress={line1Progress}
-          duration={0.38}
+          duration={0.3}
           blurFilterId={`audit-blur-${blurFilterId}`}
         />
         <ProgressiveDashedRay
@@ -238,8 +240,8 @@ function ProductAuditsVisual() {
           y1={166}
           x2={232}
           y2={160}
-          visible={stage >= 4}
-          duration={0.38}
+          visible={stage >= 5}
+          duration={0.3}
           blurFilterId={`audit-blur-${blurFilterId}`}
         />
         <ProgressiveDashedRay
@@ -247,8 +249,8 @@ function ProductAuditsVisual() {
           y1={168}
           x2={232}
           y2={184}
-          visible={stage >= 5}
-          duration={0.38}
+          visible={stage >= 7}
+          duration={0.3}
           blurFilterId={`audit-blur-${blurFilterId}`}
         />
       </svg>
@@ -262,7 +264,7 @@ function ProductAuditsVisual() {
           scale: stage >= 2 ? 1 : 0.95,
           filter: stage >= 2 ? 'blur(0px)' : 'blur(4px)',
         }}
-        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
         className="absolute left-[222px] top-[74px] z-10 flex h-[149px] w-[223px] flex-col items-center justify-center overflow-hidden rounded-[10px] border-[0.5px] border-white/[0.17] bg-white/[0.19] p-[3px] backdrop-blur-[4px]"
       >
         <div className="relative h-[132px] w-[203px] overflow-hidden rounded-[8px] bg-white px-[16px] pt-[12.5px]">
@@ -274,7 +276,7 @@ function ProductAuditsVisual() {
               <AuditRowStatus status={row1Status} fallbackIcon={checkRead} />
               <span
                 className={`text-[12px] font-light leading-normal tracking-[-0.06em] transition-colors duration-200 ${
-                  stage >= 7 ? 'text-[#6a6968]' : 'text-[#b4b2af]'
+                  stage >= 4 ? 'text-[#6a6968]' : 'text-[#b4b2af]'
                 }`}
               >
                 Usability review
@@ -285,7 +287,7 @@ function ProductAuditsVisual() {
               <AuditRowStatus status={row2Status} fallbackIcon={checkRead} />
               <span
                 className={`text-[12px] font-light leading-normal tracking-[-0.06em] transition-colors duration-200 ${
-                  stage >= 8 ? 'text-[#6a6968]' : 'text-[#b4b2af]'
+                  stage >= 6 ? 'text-[#6a6968]' : 'text-[#b4b2af]'
                 }`}
               >
                 Navigation assessment
